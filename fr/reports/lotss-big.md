@@ -1,0 +1,187 @@
+---
+title: "Rapports d'exécution — LoTSS big"
+---
+
+Enregistrements assainis des exécutions réalistes LoTSS pour les rapports. Aucun compte de
+projet, utilisateur, nom d'hôte, chemin interne ou dump brut `sacct --json` n'y figure.
+
+Conventions :
+
+- tailles en **Gio** (1 Gio = 1 024³ octets) ; le total exact d'un répertoire est mesuré avec
+  `du -sb` en fin d'exécution ;
+- `elapsed` / `elapsed_s` proviennent de la ligne `sacct` du job, `maxrss_gib` / `averss_gib`
+  / `total_cpu_s` de l'étape `<jobid>.0`, et `energy_j` de `ConsumedEnergyRaw` au niveau job ;
+- la mémoire est par rang MPI (un rang par nœud = la valeur du nœud) ; pour plusieurs rangs par
+  nœud, lire le total par nœud avec `ntasks_per_node` ;
+- `cpu_capacity_threads = nœuds × ntasks_per_node × cpus_per_task`,
+  `cpu_cores_avg = total_cpu_s / elapsed_s`,
+  `cpu_efficiency_pct = 100 × cpu_cores_avg / cpu_capacity_threads` ;
+- `scripts/perf_report.py --json` produit une ligne depuis `sacct` avec ces champs.
+
+## Jeu de données et configuration
+
+### Entrée — Données
+
+| Champ | Valeur |
+| --- | --- |
+| Jeu de données | LoTSS L234026 « big » |
+| Liste MS | 24 Measurement Sets, 121–166 MHz (pas de 2 MHz) |
+| Listes | `mslist = full_mslist = big-mslist.txt` (24 MS) ; l'archive source contient aussi le sous-ensemble `mslist.txt` de 6 MS |
+| Volume extrait avant exécution | **133 Gio** (24 MS), à partir d'archives gzip de 45 Gio |
+
+### Entrée — Configuration applicative
+
+Configuration `examples/lotss_mpi-no_low.cfg` ; paramètres clés :
+
+| Section | Paramètres |
+| --- | --- |
+| `data` | `mslist = full_mslist = big-mslist.txt`, `colname = DATA` |
+| `image` | `imsize = 10000`, `cellsize = 3`, `robust = -0.15`, `psf_arcsec = 12.0`, `final_robust = -0.5`, `final_psf_arcsec = 6.0`, `low_imsize = 6000`, `low_robust = -0.25`, `flux_threshold = 0.001`, `final_rmsfactor = 1.0`, `do_decorr = True` |
+| `solutions` | `ndir = 45`, `uvmin = 0.1`, `NIterKF = [6, 6, 6, 6, 6, 6, 6]`, `dt_slow = 1.0`, `dt_fast = 0.5`, `dt_di = 0.2`, `di_cal_mode = Scalar` |
+| `masking` | `tgss = $$/TGSSADR1_7sigma_catalog.fits`, `extended_size = 2000`, `thresholds = [15, 5, 5, 5]`, `rmsfacet = True`, `force_disable_extmask = True` |
+| `control` | `restart = True`, `bootstrap = False`, `polcubes = False`, `spectral_restored = False`, `clearcache = False`, `monitor_dir = .` |
+| `machine` | le cfg fixe `NCPU_DDF = NCPU_killms = 40` ; surchargé par exécution ci-dessous |
+| versions du code | ddf-pipeline `e2c37cc` (run 1) / `468df91` (run 2, même code pipeline), DDFacet `9342496d`, killMS `eb27de4` |
+
+## Run 1 — Adastra, 6 nœuds, 1 rang MPI/nœud
+
+### Entrée — Configuration SLURM
+
+| Champ | Valeur |
+| --- | --- |
+| machine | Adastra (GENOA) |
+| partition | genoa |
+| date | 2026-12-18 |
+| jobid | 6300245 |
+| lanceur | `slurm/adastra.slurm` |
+| nœuds | 6 |
+| ntasks_per_node | 1 |
+| cpus_per_task | 192 |
+| threads_per_core | 1 |
+| exclusive | true |
+| time_limit | 17:00:00 |
+| CPU par nœud | 192 physiques (`NCPU_DDF = NCPU_killms = 192` dans le cfg) |
+
+### Sortie — sacct
+
+| Champ | Valeur |
+| --- | --- |
+| state | `COMPLETED` |
+| exit_code | `0:0` |
+| elapsed | `07:38:36` |
+| elapsed_s | 27 516 |
+| maxrss_gib | 209,15 Gio |
+| averss_gib | 193,59 Gio |
+| total_cpu_s | 6 743 679 s |
+| cpu_capacity_threads | 1 152 (6 × 1 × 192) |
+| cpu_cores_avg | 245,1 (40,85 par nœud) |
+| cpu_efficiency_pct | 21,27 % |
+| energy_j | 66 902 190 J (66,90 MJ, 18,58 kWh ; 2,43 kW en moyenne sur 27 516 s) |
+
+Pour référence, l'étape `6300245.0` rapporte seule 27 510 s écoulées, 6 743 679 s CPU et
+66 891 320 J ; la valeur au niveau job inclut le wrapper batch. Les deux images restaurées
+finales sont `image_full_ampphase_di_m.NS.app.restored.fits` et
+`image_full_ampphase_di_m.NS.int.restored.fits` (392 Mio chacune) ; aucun `Traceback`
+n'apparaît dans `logs/`.
+
+### Sortie — Taille du répertoire de données
+
+Total `du -sb` : **1 150,17 Gio** (`1 234 989 994 817` octets ; `du -sh` arrondit à 1,2 To).
+
+| Poste | Taille | Détail |
+| --- | ---: | --- |
+| MS après exécution | 472,13 Gio | 24 répertoires `.ms` (133 Gio à l'extraction ; colonnes/solutions ajoutées par le pipeline) |
+| Cache DDFacet | 355,94 Gio | 6 répertoires `big-mslist.txt.rank_*.ddfcache` |
+| `SOLSDIR` | 173,13 Gio | solutions et produits d'étalonnage |
+| Images FITS intermédiaires | 133,68 Gio | 339 fichiers `*.fits` hors images restaurées finales |
+| Images restaurées finales | 0,76 Gio | 2 fichiers (392 Mio chacun) |
+| Solutions `.npz` | 13,98 Gio | `DDS*_merged.npz` / `*_smoothed.npz` |
+| CSV de monitoring | 0,09 Gio | 18 fichiers : 6 `DDF_monitor`, 6 `DDF_io_monitor`, 6 `DDF_register` |
+| Logs | 0,13 Gio | `logs/` |
+| Autres | 0,34 Gio | DicoModel, parset, fichiers de contrôle |
+
+### Sortie — Profil mémoire et I/O
+
+![Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds](/images/ddf-pipeline/figures/lotss-big-adastra-6nodes.png)
+
+Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
+monitoring (hôtes remplacés par `node0`…`node5` ; les CSV bruts restent dans le répertoire de
+run). De haut en bas : CPU par nœud (rang 0, médiane et bande 10–90 % des autres), mémoire par
+nœud et I/O agrégé.
+
+## Run 2 — Adastra, 6 nœuds, 2 rangs MPI/nœud
+
+### Entrée — Configuration SLURM
+
+| Champ | Valeur |
+| --- | --- |
+| machine | Adastra (GENOA) |
+| partition | genoa |
+| date | 2026-12-20 |
+| jobid | 6324418 |
+| lanceur | `slurm/adastra.slurm` |
+| nœuds | 6 |
+| ntasks_per_node | 2 |
+| cpus_per_task | 96 |
+| threads_per_core | 1 |
+| exclusive | true |
+| time_limit | 10:00:00 |
+| CPU par nœud | 192 physiques (`NCPU_DDF = NCPU_killms = 96` par rang dans le cfg) |
+
+### Sortie — sacct
+
+| Champ | Valeur |
+| --- | --- |
+| state | `COMPLETED` |
+| exit_code | `0:0` |
+| elapsed | `05:12:43` |
+| elapsed_s | 18 763 |
+| maxrss_gib | 139,21 Gio par rang |
+| averss_gib | 129,79 Gio par rang |
+| total_cpu_s | 6 120 374 s |
+| cpu_capacity_threads | 1 152 (6 × 2 × 96) |
+| cpu_cores_avg | 326,2 (54,37 par nœud) |
+| cpu_efficiency_pct | 28,32 % |
+| energy_j | 48 662 850 J (48,66 MJ, 13,52 kWh ; 2,59 kW en moyenne sur 18 763 s) |
+
+Les deux images restaurées finales sont présentes (392 Mio chacune), aucun `Traceback`
+n'apparaît dans `logs/`, et le smoke check manuel contre
+`tests/data/smoke_reference_lotss.json` est `PASS` (mean 6.3313e-06 vs 6.2951e-06, abs
+3.62e-08 ; std rel 1,93 % ; p1/p99 abs 1.12e-06 ; max rel 3,28 %).
+
+### Sortie — Taille du répertoire de données
+
+Total `du -sb` : **1 310,31 Gio** (`1 406 930 020 794` octets ; `du -sh` arrondit à 1,3 To).
+
+| Poste | Taille | Détail |
+| --- | ---: | --- |
+| MS après exécution | 472,13 Gio | 24 répertoires `.ms` |
+| Cache DDFacet | 516,47 Gio | 60 répertoires `*.ddfcache` |
+| `SOLSDIR` | 172,76 Gio | solutions et produits d'étalonnage |
+| Images FITS intermédiaires | 133,68 Gio | 339 fichiers `*.fits` hors images restaurées finales |
+| Images restaurées finales | 0,76 Gio | 2 fichiers (392 Mio chacun) |
+| Solutions `.npz` | 13,98 Gio | `DDS*_merged.npz` / `*_smoothed.npz` |
+| CSV de monitoring | 0,06 Gio | 24 fichiers : 6 `DDF_monitor`, 6 `DDF_io_monitor`, 12 `DDF_register` |
+| Logs | 0,13 Gio | `logs/` |
+| Autres | 0,34 Gio | DicoModel, parset, fichiers de contrôle |
+
+### Sortie — Profil mémoire et I/O
+
+![Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds × 2 rangs](/images/ddf-pipeline/figures/lotss-big-adastra-6nodes-2rank.png)
+
+Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
+monitoring (hôtes remplacés par `node0`…`node5`).
+
+## Comparaison 6×1 vs 6×2 (LoTSS big)
+
+![Comparaison temps, mémoire, efficacité CPU et énergie pour les deux runs LoTSS 6 nœuds](/images/reports/lotss-6nodes-comparison.svg)
+
+| Run | Temps écoulé | Efficacité CPU | Cœurs moyens | MaxRSS/rang | Énergie |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 6 nœuds × 1 rang | 07:38:36 | 21,27 % | 245,1 | 209,15 Gio | 66,90 MJ |
+| 6 nœuds × 2 rangs | 05:12:43 | 28,32 % | 326,2 | 139,21 Gio | 48,66 MJ |
+
+Les deux exécutions ont passé le smoke check LoTSS ; seules les mesures validées sont
+publiées ici. Les résultats 12 nœuds seront ajoutés après validation.
+
+*Version anglaise : [Run reports — LoTSS big](/reports/lotss-big).*

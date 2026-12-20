@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+<title id="title">LoTSS big: 6 nodes with one and two MPI ranks per node</title>
+<desc id="desc">Adastra GENOA, L234026 24 MS: elapsed 7.64 to 5.21 hours, peak RSS per rank 209.15 to 139.21 GiB, CPU efficiency 21.27 to 28.32 percent, energy 66.90 to 48.66 MJ.</desc>
+<rect width="960" height="520" rx="18" fill="#f7f9fa" stroke="#d8dee4"/>
+<text x="32" y="42" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1c1c1a">LoTSS L234026 on Adastra GENOA — 6 nodes</text>
+<text x="32" y="65" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#68675f">24 Measurement Sets, 121–166 MHz, fresh data copy; blue: 1 rank × 192 threads; rose: 2 ranks × 96 threads</text>
+<g transform="translate(32,86)">
+<text x="0" y="18" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1a">Elapsed time</text>
+<text x="436" y="18" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">h</text>
+<text x="0" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">6 nodes × 1 rank</text>
+<rect x="132" y="33" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="33" width="254.2" height="16" rx="8" fill="#4e6fa3"/>
+<text x="394.2" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">7 h 39</text>
+<text x="0" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">6 nodes × 2 ranks</text>
+<rect x="132" y="77" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="77" width="173.3" height="16" rx="8" fill="#7e5071"/>
+<text x="313.3" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">5 h 12</text>
+</g>
+<g transform="translate(492,86)">
+<text x="0" y="18" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1a">Peak memory / rank</text>
+<text x="436" y="18" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">GiB</text>
+<text x="0" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">6 nodes × 1 rank</text>
+<rect x="132" y="33" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="33" width="251.0" height="16" rx="8" fill="#4e6fa3"/>
+<text x="391.0" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">209.15</text>
+<text x="0" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">6 nodes × 2 ranks</text>
+<rect x="132" y="77" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="77" width="167.1" height="16" rx="8" fill="#7e5071"/>
+<text x="307.1" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">139.21</text>
+</g>
+<g transform="translate(32,262)">
+<text x="0" y="18" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1a">CPU efficiency</text>
+<text x="436" y="18" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">%</text>
+<text x="0" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">6 nodes × 1 rank</text>
+<rect x="132" y="33" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="33" width="189.4" height="16" rx="8" fill="#4e6fa3"/>
+<text x="329.4" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">21.27 %</text>
+<text x="0" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">6 nodes × 2 ranks</text>
+<rect x="132" y="77" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="77" width="252.1" height="16" rx="8" fill="#7e5071"/>
+<text x="392.1" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">28.32 %</text>
+</g>
+<g transform="translate(492,262)">
+<text x="0" y="18" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1a">Energy</text>
+<text x="436" y="18" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">MJ</text>
+<text x="0" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">6 nodes × 1 rank</text>
+<rect x="132" y="33" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="33" width="252.9" height="16" rx="8" fill="#4e6fa3"/>
+<text x="392.9" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">66.90</text>
+<text x="0" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">6 nodes × 2 ranks</text>
+<rect x="132" y="77" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="77" width="184.0" height="16" rx="8" fill="#7e5071"/>
+<text x="324.0" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">48.66</text>
+</g>
+<text x="32" y="475" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">Source: docs/runs.md; metrics from sacct and scripts/perf_report.py. Elapsed is job wall time; memory is peak RSS per MPI rank.</text>
+</svg>

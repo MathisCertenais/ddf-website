@@ -1,0 +1,329 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "DDF Pipeline",
+  "description": "Direction-dependent self-calibration and imaging for LOFAR: documentation, reproducible run reports and machine-readable entry points for humans and AI agents.",
+  "colors": {
+    "primary": "#7e5071",
+    "light": "#b98ba9",
+    "dark": "#4e6fa3"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/logo/favicon.svg",
+  "appearance": {
+    "default": "system"
+  },
+  "fonts": {
+    "heading": {
+      "family": "Libre Baskerville",
+      "weight": 700
+    },
+    "body": {
+      "family": "Outfit",
+      "weight": 400
+    }
+  },
+  "seo": {
+    "metatags": {
+      "canonical": "https://ddf.mathiscertenais.com"
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Documentation",
+        "href": "/ddf-pipeline"
+      },
+      {
+        "label": "Reports",
+        "href": "/reports/lotss-big"
+      },
+      {
+        "label": "Research",
+        "href": "https://mathiscertenais.com/insights/astra-ddf-pipeline/"
+      },
+      {
+        "label": "Français",
+        "href": "/fr"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "GitHub",
+      "href": "https://github.com/mhardcastle/ddf-pipeline"
+    }
+  },
+  "footer": {
+    "links": [
+      {
+        "header": "Software",
+        "items": [
+          { "label": "ddf-pipeline", "href": "https://github.com/mhardcastle/ddf-pipeline" },
+          { "label": "DDFacet", "href": "https://github.com/cyriltasse/DDFacet" },
+          { "label": "killMS", "href": "https://github.com/cyriltasse/killMS" }
+        ]
+      },
+      {
+        "header": "Research",
+        "items": [
+          { "label": "The DDF Pipeline on French supercomputers", "href": "https://mathiscertenais.com/insights/astra-ddf-pipeline/" },
+          { "label": "Exascale astronomy vs. cybersecurity", "href": "https://mathiscertenais.com/insights/exascale-astronomy-cybersecurity/" },
+          { "label": "DeepWiki for ddf-pipeline", "href": "https://deepwiki.com/mhardcastle/ddf-pipeline" }
+        ]
+      },
+      {
+        "header": "Mathis Certenais",
+        "items": [
+          { "label": "mathiscertenais.com", "href": "https://mathiscertenais.com" }
+        ]
+      }
+    ]
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": ["index", "reports/lotss-big"]
+          }
+        ]
+      },
+      {
+        "tab": "DDF Pipeline",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["ddf-pipeline/index"]
+          },
+          {
+            "group": "Explanation",
+            "pages": [
+              "ddf-pipeline/explanation/index",
+              "ddf-pipeline/explanation/pipeline-stages",
+              "ddf-pipeline/explanation/self-calibration-loop",
+              "ddf-pipeline/explanation/driving-ddfacet-and-killms",
+              "ddf-pipeline/explanation/masks",
+              "ddf-pipeline/explanation/bootstrap-and-astrometry",
+              "ddf-pipeline/explanation/restart-logic",
+              "ddf-pipeline/explanation/lotss-context",
+              "ddf-pipeline/explanation/mpi"
+            ]
+          },
+          {
+            "group": "How-to",
+            "pages": [
+              "ddf-pipeline/how-to/index",
+              "ddf-pipeline/how-to/install",
+              "ddf-pipeline/how-to/prepare-data",
+              "ddf-pipeline/how-to/write-a-parset",
+              "ddf-pipeline/how-to/lotss-parsets",
+              "ddf-pipeline/how-to/hardware-and-memory",
+              "ddf-pipeline/how-to/batch-scheduler",
+              "ddf-pipeline/how-to/mpi-mode",
+              "ddf-pipeline/how-to/restart",
+              "ddf-pipeline/how-to/stop-with-a-signal",
+              "ddf-pipeline/how-to/catalogues",
+              "ddf-pipeline/how-to/quality-checks",
+              "ddf-pipeline/how-to/mosaics",
+              "ddf-pipeline/how-to/extract-a-target",
+              "ddf-pipeline/how-to/spectral-and-polarisation",
+              "ddf-pipeline/how-to/clean-up-and-archive",
+              "ddf-pipeline/how-to/troubleshooting"
+            ]
+          },
+          {
+            "group": "Develop",
+            "pages": [
+              "ddf-pipeline/how-to/develop/index",
+              "ddf-pipeline/how-to/develop/source-tour",
+              "ddf-pipeline/how-to/develop/contribute-a-change"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "ddf-pipeline/reference/index",
+              "ddf-pipeline/reference/options",
+              "ddf-pipeline/reference/example-parsets",
+              "ddf-pipeline/reference/scripts",
+              "ddf-pipeline/reference/output-products",
+              "ddf-pipeline/reference/logs",
+              "ddf-pipeline/reference/environment-variables",
+              "ddf-pipeline/reference/source-layout"
+            ]
+          },
+          {
+            "group": "Operations and tests",
+            "pages": [
+              "ddf-pipeline/machines/adastra",
+              "ddf-pipeline/machines/jean-zay",
+              "ddf-pipeline/data",
+              "ddf-pipeline/ddf-stream",
+              "ddf-pipeline/quality-control"
+            ]
+          },
+          {
+            "group": "Legacy",
+            "pages": [
+              "ddf-pipeline/legacy/manual",
+              "ddf-pipeline/legacy/extract",
+              "ddf-pipeline/legacy/singularity",
+              "ddf-pipeline/legacy/developer_notes",
+              "ddf-pipeline/legacy/exa-atow"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "DDFacet",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["ddfacet/index"]
+          },
+          {
+            "group": "Explanation",
+            "pages": [
+              "ddfacet/explanation/index",
+              "ddfacet/explanation/imaging-run",
+              "ddfacet/explanation/facets",
+              "ddfacet/explanation/w-projection",
+              "ddfacet/explanation/smearing",
+              "ddfacet/explanation/major-and-minor-cycles",
+              "ddfacet/explanation/deconvolution-algorithms",
+              "ddfacet/explanation/wideband-imaging",
+              "ddfacet/explanation/applying-corrections",
+              "ddfacet/explanation/weighting",
+              "ddfacet/explanation/process-pool-and-shared-memory",
+              "ddfacet/explanation/mpi"
+            ]
+          },
+          {
+            "group": "How-to",
+            "pages": [
+              "ddfacet/how-to/index",
+              "ddfacet/how-to/install",
+              "ddfacet/how-to/image-a-lofar-field",
+              "ddfacet/how-to/apply-beams",
+              "ddfacet/how-to/memory-and-dev-shm"
+            ]
+          },
+          {
+            "group": "Develop",
+            "pages": [
+              "ddfacet/how-to/develop/index",
+              "ddfacet/how-to/develop/source-tour",
+              "ddfacet/how-to/develop/add-a-parset-option",
+              "ddfacet/how-to/develop/add-a-deconvolution-algorithm",
+              "ddfacet/how-to/develop/add-a-beam-model",
+              "ddfacet/how-to/develop/add-a-data-backend",
+              "ddfacet/how-to/develop/use-the-job-pool-and-shared-memory",
+              "ddfacet/how-to/develop/contribute-to-ddfacet"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "ddfacet/reference/index",
+              "ddfacet/reference/ddf-options",
+              "ddfacet/reference/parset-syntax",
+              "ddfacet/reference/cache",
+              "ddfacet/reference/output-products",
+              "ddfacet/reference/file-formats",
+              "ddfacet/reference/skymodel-commands",
+              "ddfacet/reference/helper-commands",
+              "ddfacet/reference/log-format",
+              "ddfacet/reference/environment-variables",
+              "ddfacet/reference/source-layout"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "killMS",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["killms/index"]
+          },
+          {
+            "group": "Explanation",
+            "pages": [
+              "killms/explanation/index",
+              "killms/explanation/calibration-problem",
+              "killms/explanation/wirtinger-calculus",
+              "killms/explanation/cohjones",
+              "killms/explanation/kafca",
+              "killms/explanation/regularisation",
+              "killms/explanation/predicting-the-model",
+              "killms/explanation/how-a-run-is-organised"
+            ]
+          },
+          {
+            "group": "How-to",
+            "pages": [
+              "killms/how-to/index",
+              "killms/how-to/install",
+              "killms/how-to/judge-a-calibration",
+              "killms/how-to/regularise",
+              "killms/how-to/several-measurement-sets",
+              "killms/how-to/smooth-merge-interpolate",
+              "killms/how-to/solve-with-a-beam",
+              "killms/how-to/troubleshooting"
+            ]
+          },
+          {
+            "group": "Develop",
+            "pages": [
+              "killms/how-to/develop/index",
+              "killms/how-to/develop/source-tour"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "killms/reference/index",
+              "killms/reference/kms-options",
+              "killms/reference/solution-files",
+              "killms/reference/helper-commands",
+              "killms/reference/output-files",
+              "killms/reference/environment-variables",
+              "killms/reference/source-layout"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Foundations",
+        "groups": [
+          {
+            "group": "Background",
+            "pages": [
+              "foundations/index",
+              "foundations/how-the-tools-fit-together",
+              "foundations/radio-interferometry",
+              "foundations/measurement-equation",
+              "foundations/imaging-and-deconvolution",
+              "foundations/calibration",
+              "foundations/measurement-sets",
+              "foundations/computing-for-astronomers"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "glossary",
+              "foundations/versions",
+              "foundations/bibliography"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

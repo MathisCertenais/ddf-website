@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="36" viewBox="0 0 168 36" role="img" aria-label="DDF Pipeline">
+  <g fill="none" fill-rule="evenodd">
+    <rect x="1" y="4" width="28" height="28" rx="9" fill="#7e5071"/>
+    <path d="M8 12.5h4.7c3.1 0 5.2 1.8 5.2 5.5s-2.1 5.5-5.2 5.5H8v-11zm2.9 2.5v6h1.7c1.5 0 2.4-.9 2.4-3s-.9-3-2.4-3h-1.7z" fill="#ffffff"/>
+    <text x="37" y="24" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="0.2" fill="#1c1c1a">DDF <tspan fill="#4e6fa3">Pipeline</tspan></text>
+  </g>
+</svg>

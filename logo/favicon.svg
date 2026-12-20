@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="DDF Pipeline">
+  <rect x="4" y="4" width="56" height="56" rx="18" fill="#7e5071"/>
+  <path d="M20 20h9.4c6.2 0 10.4 3.6 10.4 11S35.6 48 29.4 48H20V20zm5.8 5v18h3.4c3 0 4.8-1.8 4.8-6s-1.8-6-4.8-6h-3.4z" fill="#fff"/>
+</svg>

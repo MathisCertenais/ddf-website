@@ -1,0 +1,118 @@
+---
+title: "DDF Pipeline — français"
+description: "Auto-calibration et imagerie dépendantes de la direction pour LOFAR : documentation, rapports reproductibles et point d'entrée pour humains et agents IA."
+---
+
+<div className="ddf-hero">
+  <p className="ddf-eyebrow">Logistique des données scientifiques · Workflows HPC · Radioastronomie</p>
+  <h1>DDF Pipeline</h1>
+  <p className="ddf-lede">
+    Auto-calibration et imagerie dépendantes de la direction pour le LOw-Frequency ARray (LOFAR),
+    documentées pour les personnes et les agents logiciels qui l'exécutent, l'étendent et le mesurent.
+  </p>
+  <div className="ddf-actions">
+    <a className="ddf-btn ddf-btn-primary" href="/ddf-pipeline">Explorer la documentation</a>
+    <a className="ddf-btn" href="/fr/reports/lotss-big">Rapports d'exécution</a>
+    <a className="ddf-btn" href="/">English</a>
+  </div>
+</div>
+
+## Le problème, vu d'un informaticien
+
+Un radiotélescope moderne ne produit pas une image. Il enregistre des visibilités : un nombre complexe par paire d'antennes, par instant et par canal de fréquence. En faire une image du ciel revient à résoudre deux problèmes couplés.
+
+- **L'échelle.** Les relevés LOFAR et leurs successeurs SKA produisent des volumes qu'aucun site ne peut absorber seul. Une campagne LoTSS consomme des millions d'heures-cœur ; une exécution DDF Pipeline lit des gigaoctets de Measurement Sets, écrit des centaines de gigaoctets de produits et peut durer plusieurs jours.
+- **Les erreurs dépendantes de la direction.** L'ionosphère retarde chaque station différemment sur un grand champ : l'étalonnage doit estimer un gain complexe par station *et par direction*. Le système est grand, non linéaire et itératif : une image fournit un modèle du ciel, le modèle fournit les gains, les gains améliorent l'image.
+- **La réalité HPC.** Les exécutions de production traversent des supercalculateurs partagés, avec des dizaines à des centaines de cœurs par nœud, des limites de temps strictes, des politiques d'équité, des quotas de stockage — et, en France, un cadre ZRR/PPST qui encadre les accès, la traçabilité et les mouvements de données.
+- **La reproductibilité.** La reproductibilité statistique, la provenance de la configuration et de l'environnement et des rapports lisibles par machine font partie du résultat.
+
+DDF Pipeline transforme cette boucle en application scientifique maintenable. DDFacet et killMS en sont les moteurs d'imagerie et d'étalonnage.
+
+<div className="ddf-metrics">
+  <div className="ddf-metric">
+    <span className="ddf-metric-value">1 → 24</span>
+    <span className="ddf-metric-label">nœuds dans l'étude de passage à l'échelle publiée</span>
+  </div>
+  <div className="ddf-metric">
+    <span className="ddf-metric-value">7,9×</span>
+    <span className="ddf-metric-label">accélération, 68,8 h → 8,7 h</span>
+  </div>
+  <div className="ddf-metric">
+    <span className="ddf-metric-value">24</span>
+    <span className="ddf-metric-label">sous-bandes pour LoTSS L234026</span>
+  </div>
+  <div className="ddf-metric">
+    <span className="ddf-metric-value">−32 %</span>
+    <span className="ddf-metric-label">de temps d'exécution, 6 nœuds × 2 rangs</span>
+  </div>
+</div>
+
+## Les logiciels
+
+<CardGroup cols={3}>
+  <Card title="DDF Pipeline" href="/ddf-pipeline">
+    Le pilote : construit et enchaîne la boucle d'auto-calibration DDFacet/killMS, gère MPI et
+    les reprises, et fournit les scripts d'installation, les lanceurs et les outils qualité.
+  </Card>
+  <Card title="DDFacet" href="/ddfacet">
+    Imagerie grand champ par facettes : corrections dépendantes de la direction, w-projection,
+    SSDClean, déconvolution large bande et pool de processus compatible MPI.
+  </Card>
+  <Card title="killMS" href="/killms">
+    Étalonnage dépendant de la direction : solveurs CohJones et KAFCA fondés sur le calcul de
+    Wirtinger, pondérations, régularisation, lissage et formats de solutions.
+  </Card>
+</CardGroup>
+
+### Comment les outils s'articulent
+
+![Le workflow DDF Pipeline : télécharger les données, exécuter le pipeline, remonter les résultats](/images/showcase/ddf-workflow.webp)
+
+DDFacet lit les Measurement Sets, produit des images et des modèles du ciel ; killMS compare les données au modèle et renvoie les gains ; DDF Pipeline les alterne jusqu'à l'image finale. Les [fondations](/foundations) expliquent la radio-interférométrie et l'informatique sous-jacentes ; le [glossaire](/glossary) définit les termes communs aux trois outils.
+
+## Mesures sur Adastra
+
+Deux exécutions LoTSS L234026 sur Adastra GENOA (6 nœuds, 24 Measurement Sets, 18 et 20 décembre 2026) comparent un et deux rangs MPI par nœud :
+
+| | 6 nœuds × 1 rang | 6 nœuds × 2 rangs |
+| --- | ---: | ---: |
+| Temps écoulé | 07 h 39 min | **05 h 12 min** |
+| Mémoire pic / rang | 209,15 Gio | **139,21 Gio** |
+| Efficacité CPU | 21,27 % | **28,32 %** |
+| Énergie | 66,90 MJ | **48,66 MJ** |
+
+Le détail des entrées/sorties, les métriques `sacct` et les figures de monitoring anonymisées sont dans le [rapport LoTSS](/fr/reports/lotss-big). Seules les mesures validées sont publiées.
+
+## Recherche et articles
+
+- [Préparer les logiciels SKA sur les supercalculateurs français : le DDF Pipeline](https://mathiscertenais.com/insights/astra-ddf-pipeline/) — le travail ASTRA/NumPEx de portage et de passage à l'échelle.
+- [Exascale Astronomy vs. Cybersecurity: Unlocking French Supercomputers for the Radio Astronomy Community](https://mathiscertenais.com/insights/exascale-astronomy-cybersecurity/) — l'article SC26 Workshops sur un accès en tant que service sous contraintes ZRR/PPST ([DOI](https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00093)).
+- [Démo : serveur MCP exposant la carte de connaissances du DDF Pipeline](https://mathiscertenais.com/insights/mcp-server-software-ontology/) — exposer la connaissance du logiciel aux agents.
+- [A description of the radio astronomy data processing tool DDF Pipeline](https://arxiv.org/abs/2509.03075) — arXiv:2509.03075.
+
+## Pour les agents IA
+
+Ce site est aussi un point d'entrée pour les agents de code. Chaque page est lisible en Markdown en ajoutant `.md`, et Mintlify expose la documentation par des surfaces lisibles par machine :
+
+- **Serveur MCP :** connecter un client compatible MCP streamable HTTP à `https://ddf.mathiscertenais.com/mcp`.
+- **Index :** [`/llms.txt`](/llms.txt) et [`/llms-full.txt`](/llms-full.txt) listent et concatènent les pages publiées.
+- **Compétence agent :** [`/skill.md`](/skill.md) décrit comment un agent utilise cette documentation.
+- **Wiki de code :** le [DeepWiki public de ddf-pipeline](https://deepwiki.com/mhardcastle/ddf-pipeline) indexe le dépôt lui-même ; la documentation curée ici reste la référence pour les comportements et les contrats.
+
+```text
+Connectez votre client MCP à https://ddf.mathiscertenais.com/mcp
+et commencez par /llms.txt.
+```
+
+## Dépôts
+
+- [ddf-pipeline](https://github.com/mhardcastle/ddf-pipeline) · [DDFacet](https://github.com/cyriltasse/DDFacet) · [killMS](https://github.com/cyriltasse/killMS)
+- [Rapports d'exécution](/fr/reports/lotss-big) · [Installation](/ddf-pipeline/how-to/install) · [Référence des options](/ddf-pipeline/reference/options)
+- [Mathis Certenais — portfolio de recherche](https://mathiscertenais.com)
+
+<Note>
+DDF Pipeline, DDFacet et killMS sont des logiciels de recherche libres. Voir chaque dépôt pour
+les licences, les auteurs et les consignes de citation.
+</Note>
+
+*English page: [Overview](/).*

@@ -1,0 +1,152 @@
+/* Brand tokens from mathiscertenais.com: pale slate background, rose accent, blue action. */
+:root {
+  --ddf-bg: #eef2f5;
+  --ddf-surface: #f7f9fa;
+  --ddf-surface-strong: rgba(255, 255, 255, 0.72);
+  --ddf-ink: #1c1c1a;
+  --ddf-muted: #5c5b56;
+  --ddf-border: #d8dee4;
+  --ddf-rose: #7e5071;
+  --ddf-blue: #4e6fa3;
+  --ddf-radius: 18px;
+}
+
+html.dark {
+  --ddf-bg: #15181c;
+  --ddf-surface: #1c2127;
+  --ddf-surface-strong: rgba(32, 38, 46, 0.85);
+  --ddf-ink: #f1f3f5;
+  --ddf-muted: #b6bdc6;
+  --ddf-border: #333c47;
+}
+
+.ddf-hero {
+  margin: 1rem 0 2.25rem;
+  padding: clamp(1.6rem, 4vw, 2.8rem);
+  border: 1px solid var(--ddf-border);
+  border-radius: var(--ddf-radius);
+  background:
+    radial-gradient(circle at 92% 8%, rgba(126, 80, 113, 0.18), transparent 42%),
+    radial-gradient(circle at 4% 100%, rgba(78, 111, 163, 0.16), transparent 46%),
+    var(--ddf-surface-strong);
+}
+
+.ddf-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--ddf-rose);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+html.dark .ddf-eyebrow {
+  color: #d7a9c4;
+}
+
+.ddf-hero h1 {
+  margin: 0 0 0.85rem;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ddf-ink);
+}
+
+.ddf-lede {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--ddf-muted);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.ddf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.ddf-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--ddf-border);
+  border-radius: 999px;
+  color: var(--ddf-ink);
+  background: var(--ddf-surface-strong);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.ddf-btn:hover {
+  border-color: var(--ddf-blue);
+  color: var(--ddf-blue);
+}
+
+.ddf-btn-primary {
+  border-color: var(--ddf-blue);
+  background: var(--ddf-blue);
+  color: #fff;
+}
+
+.ddf-btn-primary:hover {
+  border-color: #2f4d78;
+  background: #2f4d78;
+  color: #fff;
+}
+
+.ddf-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.8rem 0 2.4rem;
+}
+
+@media (min-width: 800px) {
+  .ddf-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ddf-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--ddf-border);
+  border-radius: var(--ddf-radius);
+  background: var(--ddf-surface);
+}
+
+.ddf-metric-value {
+  color: var(--ddf-rose);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+html.dark .ddf-metric-value {
+  color: #d7a9c4;
+}
+
+.ddf-metric-label {
+  color: var(--ddf-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* Keep reference tables compact and readable in long generated pages. */
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ddf-btn {
+    transition: none;
+  }
+}

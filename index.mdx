@@ -8,7 +8,7 @@ description: "Direction-dependent self-calibration and imaging for LOFAR: docume
   <h1>DDF Pipeline</h1>
   <p className="ddf-lede">
     Direction-dependent self-calibration and imaging for the LOw-Frequency ARray (LOFAR),
-    documented for the people and software agents who run, extend and measure it.
+    an SKA pathfinder, documented for the people and software agents who run, extend and measure it.
   </p>
   <div className="ddf-actions">
     <a className="ddf-btn ddf-btn-primary" href="/ddf-pipeline">Explore the documentation</a>
@@ -21,12 +21,12 @@ description: "Direction-dependent self-calibration and imaging for LOFAR: docume
 
 A modern radio telescope does not record an image. It records visibilities: one complex number per antenna pair, per moment, per frequency channel. Turning them into a sky image requires solving two coupled problems at once.
 
-- **Scale.** LOFAR surveys and their SKA successors produce volumes no single site can absorb. A LoTSS processing campaign consumes millions of core-hours; a single DDF Pipeline run reads gigabytes of Measurement Sets, writes hundreds of gigabytes of products, and can last for days.
+- **Scale.** Next-generation radio telescopes such as the Square Kilometre Array (SKA) will produce exascale data volumes no single site can absorb. LOFAR and its surveys already consume millions of core-hours; a single DDF Pipeline run reads gigabytes of Measurement Sets, writes hundreds of gigabytes of products, and can last for days.
 - **Direction-dependent errors.** The ionosphere delays each station differently across a wide field of view, so calibration must estimate one complex gain per station *and per direction*. The resulting system is large, non-linear and iterative: an image gives a sky model, the sky model gives gains, and the gains give a better image.
-- **HPC reality.** Production runs cross shared supercomputers with dozens to hundreds of cores per node, strict wall-clock limits, fair-share policies, quota and storage pressure — and, in France, ZRR/PPST governance rules that constrain access, traceability and data movement.
+- **HPC reality.** Production runs cross shared supercomputers with dozens to hundreds of cores per node, strict wall-clock limits, fair-share policies, quota and storage pressure. In France, national supercomputers are designated **Zone à Régime Restrictif (ZRR)** under the **PPST** framework, enforcing **individual accountability** and nominative access — which conflicts with the traditional **shared-account model**. The SC26 work proposes a **service-access model**: a **named service account** owned by a community **maintainer**, **Ephemeral Buffers (EB)** for transient data logistics and **Application Microservices (AM)** for maintainer-mediated job execution.
 - **Reproducibility.** Statistical reproducibility, provenance of configuration and environment, and machine-readable reports are part of the result, not an afterthought.
 
-DDF Pipeline packages that loop into a maintainable scientific application. DDFacet and killMS are its imaging and calibration engines.
+DDF Pipeline packages that loop into a maintainable scientific application. DDFacet and killMS are its imaging and calibration engines. The pipeline is co-developed with the ECLAT joint laboratory and the NumPEx programme to prepare SKA data volumes on GENCI systems.
 
 <div className="ddf-metrics">
   <div className="ddf-metric">
@@ -46,6 +46,8 @@ DDF Pipeline packages that loop into a maintainable scientific application. DDFa
     <span className="ddf-metric-label">elapsed time, 6 nodes × 2 ranks</span>
   </div>
 </div>
+
+In the published SC26 service workflow on Jean Zay, data transfer reached **137.9 MB/s for download** and **28.73 MB/s for upload** with submission overhead under one second; the parallel pipeline scaled from 68.8 h on 1 node to 8.7 h on 24 nodes (~7.9×), and cross-center executions between Jean Zay and Adastra were validated.
 
 ## The software
 
@@ -86,7 +88,7 @@ The full input/output breakdown, sacct metrics and anonymised monitoring figures
 ## Research and papers
 
 - [Preparing SKA Software on French Supercomputers: The DDF Pipeline](https://mathiscertenais.com/insights/astra-ddf-pipeline/) — the ASTRA/NumPEx work on porting and scaling the pipeline.
-- [Exascale Astronomy vs. Cybersecurity: Unlocking French Supercomputers for the Radio Astronomy Community](https://mathiscertenais.com/insights/exascale-astronomy-cybersecurity/) — the SC26 Workshops paper on service-based access under ZRR/PPST constraints ([DOI](https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00093)).
+- [Enabling Radio Astronomy to Use French Supercomputers](https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00093) — SC-W 2026 (Certenais, Bodin & De Zordo): DDF Pipeline as a service under ZRR/PPST, with Ephemeral Buffers (EB), Application Microservices (AM) and a named service account held by a community maintainer; cross-center Jean Zay ↔ Adastra ([blog summary](https://mathiscertenais.com/insights/exascale-astronomy-cybersecurity/)).
 - [Demo: MCP Server Exposing the Structured Knowledge Map of the DDF Pipeline Software](https://mathiscertenais.com/insights/mcp-server-software-ontology/) — exposing software knowledge to agents.
 - [A description of the radio astronomy data processing tool DDF Pipeline](https://arxiv.org/abs/2509.03075) — arXiv:2509.03075.
 

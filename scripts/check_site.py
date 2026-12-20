@@ -78,7 +78,7 @@ def main():
     errors += [f"docs.json: route not found: {page}" for page in pages if not route_exists("/" + page)]
     all_pages = []
     for path in list(ROOT.rglob("*.md")) + list(ROOT.rglob("*.mdx")):
-        if path.name == "README.md" and path.parent == ROOT:
+        if path.name in ("README.md", "skill.md") and path.parent == ROOT:
             continue
         if path.parts[0] in ("scripts",):
             continue

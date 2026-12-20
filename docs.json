@@ -70,7 +70,7 @@
         "header": "Research",
         "items": [
           { "label": "The DDF Pipeline on French supercomputers", "href": "https://mathiscertenais.com/insights/astra-ddf-pipeline/" },
-          { "label": "Exascale astronomy vs. cybersecurity", "href": "https://mathiscertenais.com/insights/exascale-astronomy-cybersecurity/" },
+          { "label": "Enabling radio astronomy to use French supercomputers", "href": "https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00093" },
           { "label": "DeepWiki for ddf-pipeline", "href": "https://deepwiki.com/mhardcastle/ddf-pipeline" }
         ]
       },
@@ -311,7 +311,8 @@
               "foundations/imaging-and-deconvolution",
               "foundations/calibration",
               "foundations/measurement-sets",
-              "foundations/computing-for-astronomers"
+              "foundations/computing-for-astronomers",
+              "foundations/fundamentals-of-interferometry"
             ]
           },
           {

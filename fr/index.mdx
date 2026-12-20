@@ -8,7 +8,7 @@ description: "Auto-calibration et imagerie dépendantes de la direction pour LOF
   <h1>DDF Pipeline</h1>
   <p className="ddf-lede">
     Auto-calibration et imagerie dépendantes de la direction pour le LOw-Frequency ARray (LOFAR),
-    documentées pour les personnes et les agents logiciels qui l'exécutent, l'étendent et le mesurent.
+    précurseur de SKA, documentées pour les personnes et les agents logiciels qui l'exécutent, l'étendent et le mesurent.
   </p>
   <div className="ddf-actions">
     <a className="ddf-btn ddf-btn-primary" href="/ddf-pipeline">Explorer la documentation</a>
@@ -21,12 +21,12 @@ description: "Auto-calibration et imagerie dépendantes de la direction pour LOF
 
 Un radiotélescope moderne ne produit pas une image. Il enregistre des visibilités : un nombre complexe par paire d'antennes, par instant et par canal de fréquence. En faire une image du ciel revient à résoudre deux problèmes couplés.
 
-- **L'échelle.** Les relevés LOFAR et leurs successeurs SKA produisent des volumes qu'aucun site ne peut absorber seul. Une campagne LoTSS consomme des millions d'heures-cœur ; une exécution DDF Pipeline lit des gigaoctets de Measurement Sets, écrit des centaines de gigaoctets de produits et peut durer plusieurs jours.
+- **L'échelle.** Les radiotélescopes de nouvelle génération comme SKA produiront des volumes de données exascale (*exascale data volumes*) qu'aucun site ne peut absorber seul. LOFAR et ses relevés consomment déjà des millions d'heures-cœur ; une exécution DDF Pipeline lit des gigaoctets de Measurement Sets, écrit des centaines de gigaoctets de produits et peut durer plusieurs jours.
 - **Les erreurs dépendantes de la direction.** L'ionosphère retarde chaque station différemment sur un grand champ : l'étalonnage doit estimer un gain complexe par station *et par direction*. Le système est grand, non linéaire et itératif : une image fournit un modèle du ciel, le modèle fournit les gains, les gains améliorent l'image.
-- **La réalité HPC.** Les exécutions de production traversent des supercalculateurs partagés, avec des dizaines à des centaines de cœurs par nœud, des limites de temps strictes, des politiques d'équité, des quotas de stockage — et, en France, un cadre ZRR/PPST qui encadre les accès, la traçabilité et les mouvements de données.
+- **La réalité HPC.** Les exécutions de production traversent des supercalculateurs partagés, avec des dizaines à des centaines de cœurs par nœud, des limites de temps strictes, des politiques d'équité, des quotas de stockage. En France, les supercalculateurs nationaux sont classés **Zone à Régime Restrictif (ZRR)** dans le cadre **PPST**, avec une **redevabilité individuelle** (*individual accountability*) et un accès nominatif — ce qui entre en conflit avec le **modèle de compte partagé** (*shared-account model*). Les travaux SC26 proposent un **modèle d'accès par service** (*service-access model*) : un **compte de service nommé** (*named service account*) détenu par un **mainteneur** communautaire, des **Ephemeral Buffers (EB)** pour la logistique de données transitoires et des **Application Microservices (AM)** pour l'exécution des tâches médiée par le mainteneur.
 - **La reproductibilité.** La reproductibilité statistique, la provenance de la configuration et de l'environnement et des rapports lisibles par machine font partie du résultat.
 
-DDF Pipeline transforme cette boucle en application scientifique maintenable. DDFacet et killMS en sont les moteurs d'imagerie et d'étalonnage.
+DDF Pipeline transforme cette boucle en application scientifique maintenable. DDFacet et killMS en sont les moteurs d'imagerie et d'étalonnage. Le pipeline est co-développé avec le laboratoire commun ECLAT et le programme NumPEx pour préparer les volumes de données SKA sur les systèmes GENCI.
 
 <div className="ddf-metrics">
   <div className="ddf-metric">
@@ -46,6 +46,8 @@ DDF Pipeline transforme cette boucle en application scientifique maintenable. DD
     <span className="ddf-metric-label">de temps d'exécution, 6 nœuds × 2 rangs</span>
   </div>
 </div>
+
+Dans le workflow en tant que service publié à SC26 sur Jean Zay, le transfert de données a atteint **137,9 Mo/s en téléchargement** et **28,73 Mo/s en téléversement**, avec une surcharge de soumission inférieure à une seconde ; le pipeline parallèle passe de 68,8 h sur 1 nœud à 8,7 h sur 24 nœuds (~7,9×), et des exécutions inter-centres entre Jean Zay et Adastra ont été validées.
 
 ## Les logiciels
 
@@ -86,7 +88,7 @@ Le détail des entrées/sorties, les métriques `sacct` et les figures de monito
 ## Recherche et articles
 
 - [Préparer les logiciels SKA sur les supercalculateurs français : le DDF Pipeline](https://mathiscertenais.com/insights/astra-ddf-pipeline/) — le travail ASTRA/NumPEx de portage et de passage à l'échelle.
-- [Exascale Astronomy vs. Cybersecurity: Unlocking French Supercomputers for the Radio Astronomy Community](https://mathiscertenais.com/insights/exascale-astronomy-cybersecurity/) — l'article SC26 Workshops sur un accès en tant que service sous contraintes ZRR/PPST ([DOI](https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00093)).
+- [Enabling Radio Astronomy to Use French Supercomputers](https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00093) — SC-W 2026 (Certenais, Bodin & De Zordo) : le DDF Pipeline en tant que service sous ZRR/PPST, avec Ephemeral Buffers (EB), Application Microservices (AM) et un compte de service nommé détenu par un mainteneur communautaire ; exécutions inter-centres Jean Zay ↔ Adastra ([résumé sur le blog](https://mathiscertenais.com/insights/exascale-astronomy-cybersecurity/)).
 - [Démo : serveur MCP exposant la carte de connaissances du DDF Pipeline](https://mathiscertenais.com/insights/mcp-server-software-ontology/) — exposer la connaissance du logiciel aux agents.
 - [A description of the radio astronomy data processing tool DDF Pipeline](https://arxiv.org/abs/2509.03075) — arXiv:2509.03075.
 

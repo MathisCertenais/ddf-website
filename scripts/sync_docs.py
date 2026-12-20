@@ -299,6 +299,33 @@ def finalize_report(path: pathlib.Path):
         "## Comparaison 6×1 vs 6×2 (LoTSS big)": "## Comparison 6×1 vs 6×2 (LoTSS big)",
         "6 nœuds × 1 rang": "6 nodes × 1 rank",
         "6 nœuds × 2 rangs": "6 nodes × 2 ranks",
+        "MS après run": "MS after run",
+        "Cache DDFacet": "DDFacet cache",
+        "Images FITS intermédiaires": "Intermediate FITS images",
+        "Images restaurées finales": "Final restored images",
+        "Solutions `.npz`": "Solutions `.npz`",
+        "CSV monitoring": "Monitoring CSVs",
+        "Autres": "Other",
+        "24 répertoires `.ms` (133 GiB à l'extraction ; colonnes/solutions ajoutées par le pipeline)":
+            "24 `.ms` directories (133 GiB at extraction; columns/solutions added by the pipeline)",
+        "24 répertoires `.ms`": "24 `.ms` directories",
+        "6 répertoires `big-mslist.txt.rank_*.ddfcache`":
+            "6 `big-mslist.txt.rank_*.ddfcache` directories",
+        "60 répertoires `*.ddfcache`": "60 `*.ddfcache` directories",
+        "solutions et produits de calibration": "solutions and calibration products",
+        "339 fichiers `*.fits` hors images restaurées finales":
+            "339 `*.fits` files other than the final restored images",
+        "2 fichiers (392 MiB chacun)": "2 files (392 MiB each)",
+        "18 fichiers : 6 `DDF_monitor`, 6 `DDF_io_monitor`, 6 `DDF_register`":
+            "18 files: 6 `DDF_monitor`, 6 `DDF_io_monitor`, 6 `DDF_register`",
+        "24 fichiers : 6 `DDF_monitor`, 6 `DDF_io_monitor`, 12 `DDF_register`":
+            "24 files: 6 `DDF_monitor`, 6 `DDF_io_monitor`, 12 `DDF_register`",
+        "DicoModel, parset, fichiers de contrôle": "DicoModel, parset, control files",
+        "Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds":
+            "CPU, memory and I/O monitoring of the LoTSS 6-node run",
+        "Monitoring CPU, mémoire et I/O du run LoTSS 6 nodes × 2 ranks":
+            "CPU, memory and I/O monitoring of the LoTSS 6-node × 2-rank run",
+        "Version française :": "French version:",
     }
     for old, new in replacements.items():
         text = text.replace(old, new)
@@ -323,7 +350,7 @@ def finalize_report(path: pathlib.Path):
              "two validated 6-node runs](/images/reports/lotss-6nodes-comparison.svg)\n")
     if marker in text and chart.strip() not in text:
         text = text.replace(marker, marker + chart, 1)
-    note = "\n*Version française : [Rapport LoTSS big](/fr/reports/lotss-big).*\n"
+    note = "\n*French version: [LoTSS big run report](/fr/reports/lotss-big).*\n"
     if "/fr/reports/lotss-big" not in text:
         text = text.rstrip() + note
     path.write_text(text)

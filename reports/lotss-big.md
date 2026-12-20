@@ -92,19 +92,19 @@ appears in `logs/`.
 
 | Item | Size | Detail |
 | --- | ---: | --- |
-| MS après run | 472.13 GiB | 24 répertoires `.ms` (133 GiB à l'extraction ; colonnes/solutions ajoutées par le pipeline) |
-| Cache DDFacet | 355.94 GiB | 6 répertoires `big-mslist.txt.rank_*.ddfcache` |
-| `SOLSDIR` | 173.13 GiB | solutions et produits de calibration |
-| Images FITS intermédiaires | 133.68 GiB | 339 fichiers `*.fits` hors images restaurées finales |
-| Images restaurées finales | 0.76 GiB | 2 fichiers (392 MiB chacun) |
+| MS after run | 472.13 GiB | 24 `.ms` directories (133 GiB at extraction; columns/solutions added by the pipeline) |
+| DDFacet cache | 355.94 GiB | 6 `big-mslist.txt.rank_*.ddfcache` directories |
+| `SOLSDIR` | 173.13 GiB | solutions and calibration products |
+| Intermediate FITS images | 133.68 GiB | 339 `*.fits` files other than the final restored images |
+| Final restored images | 0.76 GiB | 2 files (392 MiB each) |
 | Solutions `.npz` | 13.98 GiB | `DDS*_merged.npz` / `*_smoothed.npz` |
-| CSV monitoring | 0.09 GiB | 18 fichiers : 6 `DDF_monitor`, 6 `DDF_io_monitor`, 6 `DDF_register` |
+| Monitoring CSVs | 0.09 GiB | 18 files: 6 `DDF_monitor`, 6 `DDF_io_monitor`, 6 `DDF_register` |
 | Logs | 0.13 GiB | `logs/` |
-| Autres | 0.34 GiB | DicoModel, parset, fichiers de contrôle |
+| Other | 0.34 GiB | DicoModel, parset, control files |
 
 ### Output — Memory and I/O profile
 
-![Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds](/images/ddf-pipeline/figures/lotss-big-adastra-6nodes.png)
+![CPU, memory and I/O monitoring of the LoTSS 6-node run](/images/ddf-pipeline/figures/lotss-big-adastra-6nodes.png)
 
 Generated with `MemMonitor.py --Mode PlotOnce:3` from an anonymised copy of the
 monitoring CSVs (hosts replaced by `node0`…`node5`; raw CSVs stay in the run
@@ -157,19 +157,19 @@ is `PASS` (mean 6.3313e-06 vs 6.2951e-06, abs 3.62e-08; std rel 1.93 %; p1/p99 a
 
 | Item | Size | Detail |
 | --- | ---: | --- |
-| MS après run | 472.13 GiB | 24 répertoires `.ms` |
-| Cache DDFacet | 516.47 GiB | 60 répertoires `*.ddfcache` |
-| `SOLSDIR` | 172.76 GiB | solutions et produits de calibration |
-| Images FITS intermédiaires | 133.68 GiB | 339 fichiers `*.fits` hors images restaurées finales |
-| Images restaurées finales | 0.76 GiB | 2 fichiers (392 MiB chacun) |
+| MS after run | 472.13 GiB | 24 `.ms` directories |
+| DDFacet cache | 516.47 GiB | 60 `*.ddfcache` directories |
+| `SOLSDIR` | 172.76 GiB | solutions and calibration products |
+| Intermediate FITS images | 133.68 GiB | 339 `*.fits` files other than the final restored images |
+| Final restored images | 0.76 GiB | 2 files (392 MiB each) |
 | Solutions `.npz` | 13.98 GiB | `DDS*_merged.npz` / `*_smoothed.npz` |
-| CSV monitoring | 0.06 GiB | 24 fichiers : 6 `DDF_monitor`, 6 `DDF_io_monitor`, 12 `DDF_register` |
+| Monitoring CSVs | 0.06 GiB | 24 files: 6 `DDF_monitor`, 6 `DDF_io_monitor`, 12 `DDF_register` |
 | Logs | 0.13 GiB | `logs/` |
-| Autres | 0.34 GiB | DicoModel, parset, fichiers de contrôle |
+| Other | 0.34 GiB | DicoModel, parset, control files |
 
 ### Output — Memory and I/O profile
 
-![Monitoring CPU, mémoire et I/O du run LoTSS 6 nodes × 2 ranks](/images/ddf-pipeline/figures/lotss-big-adastra-6nodes-2rank.png)
+![CPU, memory and I/O monitoring of the LoTSS 6-node × 2-rank run](/images/ddf-pipeline/figures/lotss-big-adastra-6nodes-2rank.png)
 
 Generated with `MemMonitor.py --Mode PlotOnce:3` from an anonymised copy of the
 monitoring CSVs (hosts replaced by `node0`…`node5`).
@@ -182,4 +182,4 @@ monitoring CSVs (hosts replaced by `node0`…`node5`).
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 6 nodes × 1 rank | 07:38:36 | 21.27 % | 245.1 | 209.15 GiB | 66.90 MJ |
 | 6 nodes × 2 ranks | 05:12:43 | 28.32 % | 326.2 | 139.21 GiB | 48.66 MJ |
-*Version française : [Rapport LoTSS big](/fr/reports/lotss-big).*
+*French version: [LoTSS big run report](/fr/reports/lotss-big).*

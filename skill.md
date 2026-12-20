@@ -11,13 +11,14 @@ configuring, running, measuring, debugging or changing these tools.
 
 ## Access
 
-- Documentation site: <https://ddf.mathiscertenais.com/>
+- Documentation site: [https://ddf.mathiscertenais.com/](https://ddf.mathiscertenais.com/)
 - Every page is available as Markdown by appending `.md` to its URL; for example
   `https://ddf.mathiscertenais.com/ddf-pipeline/index.md`.
-- Full index: <https://ddf.mathiscertenais.com/llms.txt>; concatenated text:
-  <https://ddf.mathiscertenais.com/llms-full.txt>.
+- Full index: [https://ddf.mathiscertenais.com/llms.txt](https://ddf.mathiscertenais.com/llms.txt);
+  concatenated text:
+  [https://ddf.mathiscertenais.com/llms-full.txt](https://ddf.mathiscertenais.com/llms-full.txt).
 - MCP server (Streamable HTTP): `https://ddf.mathiscertenais.com/mcp`.
-- Public run report: <https://ddf.mathiscertenais.com/reports/lotss-big>.
+- Public run report: [https://ddf.mathiscertenais.com/reports/lotss-big](https://ddf.mathiscertenais.com/reports/lotss-big).
 
 ## How to work
 

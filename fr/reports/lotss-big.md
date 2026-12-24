@@ -41,7 +41,7 @@ Configuration `examples/lotss_mpi-no_low.cfg` ; paramètres clés :
 | `masking` | `tgss = $$/TGSSADR1_7sigma_catalog.fits`, `extended_size = 2000`, `thresholds = [15, 5, 5, 5]`, `rmsfacet = True`, `force_disable_extmask = True` |
 | `control` | `restart = True`, `bootstrap = False`, `polcubes = False`, `spectral_restored = False`, `clearcache = False`, `monitor_dir = .` |
 | `machine` | le cfg fixe `NCPU_DDF = NCPU_killms = 40` ; surchargé par exécution ci-dessous |
-| versions du code | ddf-pipeline `e2c37cc` (run 1) / `468df91` (run 2, même code pipeline), DDFacet `9342496d`, killMS `eb27de4` |
+| versions du code | ddf-pipeline `e2c37cc` (run 1) / `468df91` (run 2, même code pipeline) / `5ad6460` (run 3) ; DDFacet `9342496d` (`58543529` commit CI docs-seulement au run 3), killMS `eb27de4` (runs 1–2) / `58fa22b` (run 3) |
 
 ## Run 1 — Adastra, 6 nœuds, 1 rang MPI/nœud
 
@@ -171,6 +171,74 @@ Total `du -sb` : **1 310,31 Gio** (`1 406 930 020 794` octets ; `du -sh` arrondi
 
 Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
 monitoring (hôtes remplacés par `node0`…`node5`).
+
+## Run 3 — Jean Zay, 6 nœuds, 1 rang MPI/nœud
+
+### Entrée — Configuration SLURM
+
+| Champ | Valeur |
+| --- | --- |
+| machine | Jean Zay (cpu_p1) |
+| partition | cpu_p1 |
+| date | 2026-12-22 |
+| jobid | 219573 |
+| lanceur | `slurm/jean-zay-big.slurm` |
+| nœuds | 6 |
+| ntasks_per_node | 1 |
+| cpus_per_task | 40 |
+| threads_per_core | 1 |
+| exclusive | true |
+| time_limit | 20:00:00 |
+| CPU par nœud | 40 physiques (`NCPU_DDF = NCPU_killms = 40` dans le cfg) |
+
+### Sortie — sacct
+
+| Champ | Valeur |
+| --- | --- |
+| state | `COMPLETED` |
+| exit_code | `0:0` |
+| elapsed | `14:43:24` |
+| elapsed_s | 53 004 |
+| maxrss_gib | 675,66 Gio (valeur `sacct` du step sur 6 rangs ; ~112,6 Gio par rang/nœud) |
+| averss_gib | 672,86 Gio (~112,1 Gio par rang/nœud) |
+| total_cpu_s | 6 781 181 s |
+| cpu_capacity_threads | 240 (6 × 1 × 40) |
+| cpu_cores_avg | 127,94 (21,32 par nœud) |
+| cpu_efficiency_pct | 53,31 % |
+| energy_j | 70 600 607 J (70,60 MJ, 19,61 kWh ; 1,33 kW en moyenne sur 53 004 s) |
+
+Les deux images restaurées finales sont `image_full_ampphase_di_m.NS.app.restored.fits` et
+`image_full_ampphase_di_m.NS.int.restored.fits` (392 Mio chacune) ; aucun `Traceback`
+n'apparaît dans `logs/`, et le smoke check contre `tests/data/smoke_reference_lotss.json`
+est `PASS` (mean 6,3395e-06 vs 6,2951e-06 ; std rel 3,59 % ; p1/p99 abs
+1,35e-08/1,11e-07 ; max rel 1,22 %). Le fallback `AsyncPredict` de killMS `58fa22b` s'est
+déclenché à `DDS3_full_slow` (39,7–40,1 Go demandés pour 63–64 Go disponibles) et a
+basculé sur la prédiction par antenne sans `SIGBUS`.
+
+### Sortie — Taille du répertoire de données
+
+Total `du -sb` : **1 147,04 Gio** (`1 231 629 497 415` octets ; `du -sh` arrondit à 1,2 To).
+
+| Poste | Taille | Détail |
+| --- | ---: | --- |
+| MS après exécution | 472,13 Gio | 24 répertoires `.ms` (133 Gio à l'extraction ; colonnes/solutions ajoutées par le pipeline) |
+| Cache DDFacet | 352,75 Gio | 54 répertoires `*.ddfcache` |
+| `SOLSDIR` | 173,13 Gio | solutions et produits d'étalonnage |
+| Images FITS intermédiaires | 133,68 Gio | 339 fichiers `*.fits` hors images restaurées finales |
+| Images restaurées finales | 0,76 Gio | 2 fichiers (392 Mio chacune) |
+| Solutions `.npz` | 13,98 Gio | `DDS*_merged.npz` / `*_smoothed.npz` |
+| CSV de monitoring | 0,16 Gio | 18 fichiers : 6 `DDF_monitor`, 6 `DDF_io_monitor`, 6 `DDF_register` |
+| Logs | 0,12 Gio | `logs/` |
+| Autres | 0,34 Gio | DicoModel, parset, fichiers de contrôle |
+
+### Sortie — Profil mémoire et I/O
+
+![Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds sur Jean Zay](/images/ddf-pipeline/figures/lotss-big-jean-zay-6nodes.png)
+
+Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
+monitoring (hôtes remplacés par `node0`…`node5` ; les CSV bruts restent dans le répertoire de
+run). De haut en bas : CPU par nœud (rang 0, médiane et bande 10–90 % des autres), mémoire
+par nœud et I/O agrégé.
 
 ## Comparaison 6×1 vs 6×2 (LoTSS big)
 

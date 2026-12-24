@@ -312,6 +312,7 @@ def finalize_report(path: pathlib.Path):
         "6 répertoires `big-mslist.txt.rank_*.ddfcache`":
             "6 `big-mslist.txt.rank_*.ddfcache` directories",
         "60 répertoires `*.ddfcache`": "60 `*.ddfcache` directories",
+        "54 répertoires `*.ddfcache`": "54 `*.ddfcache` directories",
         "solutions et produits de calibration": "solutions and calibration products",
         "339 fichiers `*.fits` hors images restaurées finales":
             "339 `*.fits` files other than the final restored images",
@@ -321,6 +322,8 @@ def finalize_report(path: pathlib.Path):
         "24 fichiers : 6 `DDF_monitor`, 6 `DDF_io_monitor`, 12 `DDF_register`":
             "24 files: 6 `DDF_monitor`, 6 `DDF_io_monitor`, 12 `DDF_register`",
         "DicoModel, parset, fichiers de contrôle": "DicoModel, parset, control files",
+        "Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds sur Jean Zay":
+            "CPU, memory and I/O monitoring of the LoTSS 6-node run on Jean Zay",
         "Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds":
             "CPU, memory and I/O monitoring of the LoTSS 6-node run",
         "Monitoring CPU, mémoire et I/O du run LoTSS 6 nodes × 2 ranks":

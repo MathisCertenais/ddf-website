@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+<title id="title">Jean Zay LoTSS big scaling up with one MPI rank per node</title>
+<desc id="desc">LoTSS L234026, 24 MS, one MPI rank per node on Jean Zay: validated runs at 6 and 12 nodes.</desc>
+<rect width="960" height="560" rx="18" fill="#f7f9fa" stroke="#d8dee4"/>
+<text x="32" y="42" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1c1c1a">Jean Zay LoTSS big — scaling up with 1 rank per node</text>
+<text x="32" y="65" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#68675f">24 Measurement Sets, 121–166 MHz, 40 threads per rank; each point is a fresh validated run</text>
+<g transform="translate(32,88)">
+<text x="0" y="18" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1a">Elapsed time</text>
+<text x="436" y="18" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">h</text>
+<line x1="54" y1="174.0" x2="418" y2="174.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="178.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">0</text>
+<line x1="54" y1="138.0" x2="418" y2="138.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="142.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">4</text>
+<line x1="54" y1="102.0" x2="418" y2="102.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="106.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">8</text>
+<line x1="54" y1="66.0" x2="418" y2="66.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="70.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">12</text>
+<line x1="54" y1="30.0" x2="418" y2="30.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="34.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">16</text>
+<line x1="54" y1="174" x2="418" y2="174" stroke="#8b8a82" stroke-width="1"/>
+<text x="99.5" y="192" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">6</text>
+<text x="372.5" y="192" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">12</text>
+<polyline points="99.5,41.5 372.5,93.1" fill="none" stroke="#4e6fa3" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="99.5" cy="41.5" r="5" fill="#4e6fa3"/>
+<text x="99.5" y="30.5" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1c1c1a">14.72 h</text>
+<circle cx="372.5" cy="93.1" r="5" fill="#4e6fa3"/>
+<text x="372.5" y="82.1" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1c1c1a">8.99 h</text>
+<text x="236.0" y="204" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">nodes</text>
+</g>
+<g transform="translate(492,88)">
+<text x="0" y="18" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1a">CPU efficiency</text>
+<text x="436" y="18" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">%</text>
+<line x1="54" y1="174.0" x2="418" y2="174.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="178.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">0</text>
+<line x1="54" y1="138.0" x2="418" y2="138.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="142.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">15</text>
+<line x1="54" y1="102.0" x2="418" y2="102.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="106.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">30</text>
+<line x1="54" y1="66.0" x2="418" y2="66.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="70.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">45</text>
+<line x1="54" y1="30.0" x2="418" y2="30.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="34.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">60</text>
+<line x1="54" y1="174" x2="418" y2="174" stroke="#8b8a82" stroke-width="1"/>
+<text x="99.5" y="192" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">6</text>
+<text x="372.5" y="192" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">12</text>
+<polyline points="99.5,46.1 372.5,69.9" fill="none" stroke="#4e6fa3" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="99.5" cy="46.1" r="5" fill="#4e6fa3"/>
+<text x="99.5" y="35.1" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1c1c1a">53.31 %</text>
+<circle cx="372.5" cy="69.9" r="5" fill="#4e6fa3"/>
+<text x="372.5" y="58.9" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1c1c1a">43.38 %</text>
+<text x="236.0" y="204" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">nodes</text>
+</g>
+<g transform="translate(32,314)">
+<text x="0" y="18" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1a">Average cores used</text>
+<text x="436" y="18" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">cores</text>
+<line x1="54" y1="174.0" x2="418" y2="174.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="178.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">0</text>
+<line x1="54" y1="138.0" x2="418" y2="138.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="142.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">60</text>
+<line x1="54" y1="102.0" x2="418" y2="102.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="106.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">120</text>
+<line x1="54" y1="66.0" x2="418" y2="66.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="70.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">180</text>
+<line x1="54" y1="30.0" x2="418" y2="30.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="34.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">240</text>
+<line x1="54" y1="174" x2="418" y2="174" stroke="#8b8a82" stroke-width="1"/>
+<text x="99.5" y="192" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">6</text>
+<text x="372.5" y="192" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">12</text>
+<polyline points="99.5,97.2 372.5,49.1" fill="none" stroke="#4e6fa3" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="99.5" cy="97.2" r="5" fill="#4e6fa3"/>
+<text x="99.5" y="86.2" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1c1c1a">127.9</text>
+<circle cx="372.5" cy="49.1" r="5" fill="#4e6fa3"/>
+<text x="372.5" y="38.1" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1c1c1a">208.2</text>
+<text x="236.0" y="204" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">nodes</text>
+</g>
+<g transform="translate(492,314)">
+<text x="0" y="18" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1a">Energy</text>
+<text x="436" y="18" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">MJ</text>
+<line x1="54" y1="174.0" x2="418" y2="174.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="178.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">0</text>
+<line x1="54" y1="138.0" x2="418" y2="138.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="142.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">21.25</text>
+<line x1="54" y1="102.0" x2="418" y2="102.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="106.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">42.5</text>
+<line x1="54" y1="66.0" x2="418" y2="66.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="70.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">63.75</text>
+<line x1="54" y1="30.0" x2="418" y2="30.0" stroke="#dce2e8" stroke-width="1"/>
+<text x="46" y="34.0" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">85</text>
+<line x1="54" y1="174" x2="418" y2="174" stroke="#8b8a82" stroke-width="1"/>
+<text x="99.5" y="192" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">6</text>
+<text x="372.5" y="192" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">12</text>
+<polyline points="99.5,54.4 372.5,39.0" fill="none" stroke="#4e6fa3" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="99.5" cy="54.4" r="5" fill="#4e6fa3"/>
+<text x="99.5" y="43.4" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1c1c1a">70.60 MJ</text>
+<circle cx="372.5" cy="39.0" r="5" fill="#4e6fa3"/>
+<text x="372.5" y="28.0" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1c1c1a">79.68 MJ</text>
+<text x="236.0" y="204" text-anchor="middle" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="10" fill="#68675f">nodes</text>
+</g>
+<text x="32" y="545" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">Source: docs/runs.md; metrics from sacct and scripts/perf_report.py. Elapsed is job wall time; MaxRSS is not shown.</text>
+</svg>

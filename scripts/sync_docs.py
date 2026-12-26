@@ -297,8 +297,10 @@ def finalize_report(path: pathlib.Path):
         "### Output — Profil mémoire et I/O": "### Output — Memory and I/O profile",
         "| Poste | Taille | Détail |": "| Item | Size | Detail |",
         "## Comparaison 6×1 vs 6×2 (LoTSS big)": "## Comparison 6×1 vs 6×2 (LoTSS big)",
+        "## Montée en charge Jean Zay (1 rang/nœud)": "## Jean Zay scaling up (1 rank/node)",
         "6 nœuds × 1 rang": "6 nodes × 1 rank",
         "6 nœuds × 2 rangs": "6 nodes × 2 ranks",
+        "12 nœuds × 1 rang": "12 nodes × 1 rank",
         "MS après run": "MS after run",
         "Cache DDFacet": "DDFacet cache",
         "Images FITS intermédiaires": "Intermediate FITS images",
@@ -321,7 +323,11 @@ def finalize_report(path: pathlib.Path):
             "18 files: 6 `DDF_monitor`, 6 `DDF_io_monitor`, 6 `DDF_register`",
         "24 fichiers : 6 `DDF_monitor`, 6 `DDF_io_monitor`, 12 `DDF_register`":
             "24 files: 6 `DDF_monitor`, 6 `DDF_io_monitor`, 12 `DDF_register`",
+        "36 fichiers : 12 `DDF_monitor`, 12 `DDF_io_monitor`, 12 `DDF_register`":
+            "36 files: 12 `DDF_monitor`, 12 `DDF_io_monitor`, 12 `DDF_register`",
         "DicoModel, parset, fichiers de contrôle": "DicoModel, parset, control files",
+        "Monitoring CPU, mémoire et I/O du run LoTSS 12 nœuds sur Jean Zay":
+            "CPU, memory and I/O monitoring of the LoTSS 12-node run on Jean Zay",
         "Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds sur Jean Zay":
             "CPU, memory and I/O monitoring of the LoTSS 6-node run on Jean Zay",
         "Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds":
@@ -332,6 +338,16 @@ def finalize_report(path: pathlib.Path):
     }
     for old, new in replacements.items():
         text = text.replace(old, new)
+    text = text.replace(
+        "Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de\n"
+        "monitoring (hôtes remplacés par `node0`…`node11` ; les CSV bruts restent dans le\n"
+        "répertoire de run). De haut en bas : CPU par nœud (rang 0, médiane et bande 10–90 %\n"
+        "des autres), mémoire par nœud et I/O agrégé.",
+        "Generated with `MemMonitor.py --Mode PlotOnce:3` from an anonymised copy of the\n"
+        "monitoring CSVs (hosts replaced by `node0`…`node11`; raw CSVs stay in the run\n"
+        "directory). Top to bottom: CPU per node (rank 0, median and 10–90% band of the\n"
+        "others), memory per node and aggregate I/O."
+    )
     text = text.replace(
         "Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de\n"
         "monitoring (hôtes remplacés par `node0`…`node5` ; les CSV bruts restent dans le\n"
@@ -353,6 +369,12 @@ def finalize_report(path: pathlib.Path):
              "two validated 6-node runs](/images/reports/lotss-6nodes-comparison.svg)\n")
     if marker in text and chart.strip() not in text:
         text = text.replace(marker, marker + chart, 1)
+    scaling_marker = "## Jean Zay scaling up (1 rank/node)\n"
+    scaling_chart = ("\n![Elapsed time, CPU efficiency, average cores and energy for the "
+                     "validated Jean Zay one-rank-per-node runs]"
+                     "(/images/reports/lotss-jean-zay-scaling.svg)\n")
+    if scaling_marker in text and scaling_chart.strip() not in text:
+        text = text.replace(scaling_marker, scaling_marker + scaling_chart, 1)
     note = "\n*French version: [LoTSS big run report](/fr/reports/lotss-big).*\n"
     if "/fr/reports/lotss-big" not in text:
         text = text.rstrip() + note

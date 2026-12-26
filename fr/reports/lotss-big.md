@@ -41,7 +41,7 @@ Configuration `examples/lotss_mpi-no_low.cfg` ; paramètres clés :
 | `masking` | `tgss = $$/TGSSADR1_7sigma_catalog.fits`, `extended_size = 2000`, `thresholds = [15, 5, 5, 5]`, `rmsfacet = True`, `force_disable_extmask = True` |
 | `control` | `restart = True`, `bootstrap = False`, `polcubes = False`, `spectral_restored = False`, `clearcache = False`, `monitor_dir = .` |
 | `machine` | le cfg fixe `NCPU_DDF = NCPU_killms = 40` ; surchargé par exécution ci-dessous |
-| versions du code | ddf-pipeline `e2c37cc` (run 1) / `468df91` (run 2, même code pipeline) / `5ad6460` (run 3) ; DDFacet `9342496d` (`58543529` commit CI docs-seulement au run 3), killMS `eb27de4` (runs 1–2) / `58fa22b` (run 3) |
+| versions du code | ddf-pipeline `e2c37cc` (run 1) / `468df91` (run 2, même code pipeline) / `5ad6460` (runs 3–4) ; DDFacet `9342496d` (`58543529` commit CI docs-seulement aux runs 3–4), killMS `eb27de4` (runs 1–2) / `58fa22b` (runs 3–4) |
 
 ## Run 1 — Adastra, 6 nœuds, 1 rang MPI/nœud
 
@@ -240,6 +240,72 @@ monitoring (hôtes remplacés par `node0`…`node5` ; les CSV bruts restent dans
 run). De haut en bas : CPU par nœud (rang 0, médiane et bande 10–90 % des autres), mémoire
 par nœud et I/O agrégé.
 
+## Run 4 — Jean Zay, 12 nœuds, 1 rang MPI/nœud
+
+### Entrée — Configuration SLURM
+
+| Champ | Valeur |
+| --- | --- |
+| machine | Jean Zay (cpu_p1) |
+| partition | cpu_p1 |
+| date | 2026-12-24 |
+| jobid | 314673 |
+| lanceur | `slurm/jean-zay-big.slurm` |
+| nœuds | 12 |
+| ntasks_per_node | 1 |
+| cpus_per_task | 40 |
+| threads_per_core | 1 |
+| exclusive | true |
+| time_limit | 13:00:00 |
+| CPU par nœud | 40 physiques (`NCPU_DDF = NCPU_killms = 40` dans le cfg) |
+
+### Sortie — sacct
+
+| Champ | Valeur |
+| --- | --- |
+| state | `COMPLETED` |
+| exit_code | `0:0` |
+| elapsed | `08:59:17` |
+| elapsed_s | 32 357 |
+| maxrss_gib | 628,22 Gio (valeur `sacct` du step sur 12 rangs ; ~52,35 Gio par rang/nœud) |
+| averss_gib | 623,61 Gio (~51,97 Gio par rang/nœud) |
+| total_cpu_s | 6 738 163 s |
+| cpu_capacity_threads | 480 (12 × 1 × 40) |
+| cpu_cores_avg | 208,24 (17,35 par nœud) |
+| cpu_efficiency_pct | 43,38 % |
+| energy_j | 79 679 203 J (79,68 MJ, 22,13 kWh ; 2,46 kW en moyenne sur 32 357 s) |
+
+Les deux images restaurées finales sont `image_full_ampphase_di_m.NS.app.restored.fits` et
+`image_full_ampphase_di_m.NS.int.restored.fits` (392 Mio chacune) ; aucun `Traceback`
+n'apparaît dans `logs/`, et le smoke check contre `tests/data/smoke_reference_lotss.json`
+est `PASS` (mean 6,3562e-06 vs 6,2951e-06 ; std rel 1,49 % ; p1/p99 abs
+3,92e-06/3,67e-06 ; max rel 7,14 %).
+
+### Sortie — Taille du répertoire de données
+
+Total `du -sb` : **1 315,81 Gio** (`1 412 838 926 807` octets ; `du -sh` arrondit à 1,3 To).
+
+| Poste | Taille | Détail |
+| --- | ---: | --- |
+| MS après exécution | 472,13 Gio | 24 répertoires `.ms` (133 Gio à l'extraction ; colonnes/solutions ajoutées par le pipeline) |
+| Cache DDFacet | 521,85 Gio | 60 répertoires `*.ddfcache` |
+| `SOLSDIR` | 172,76 Gio | solutions et produits d'étalonnage |
+| Images FITS intermédiaires | 133,68 Gio | 339 fichiers `*.fits` hors images restaurées finales |
+| Images restaurées finales | 0,76 Gio | 2 fichiers (392 Mio chacune) |
+| Solutions `.npz` | 13,98 Gio | `DDS*_merged.npz` / `*_smoothed.npz` |
+| CSV de monitoring | 0,19 Gio | 36 fichiers : 12 `DDF_monitor`, 12 `DDF_io_monitor`, 12 `DDF_register` |
+| Logs | 0,12 Gio | `logs/` |
+| Autres | 0,34 Gio | DicoModel, parset, fichiers de contrôle |
+
+### Sortie — Profil mémoire et I/O
+
+![Monitoring CPU, mémoire et I/O du run LoTSS 12 nœuds sur Jean Zay](/images/ddf-pipeline/figures/lotss-big-jean-zay-12nodes.png)
+
+Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
+monitoring (hôtes remplacés par `node0`…`node11` ; les CSV bruts restent dans le répertoire
+de run). De haut en bas : CPU par nœud (rang 0, médiane et bande 10–90 % des autres),
+mémoire par nœud et I/O agrégé.
+
 ## Comparaison 6×1 vs 6×2 (LoTSS big)
 
 ![Comparaison temps, mémoire, efficacité CPU et énergie pour les deux runs LoTSS 6 nœuds](/images/reports/lotss-6nodes-comparison.svg)
@@ -249,7 +315,16 @@ par nœud et I/O agrégé.
 | 6 nœuds × 1 rang | 07:38:36 | 21,27 % | 245,1 | 209,15 Gio | 66,90 MJ |
 | 6 nœuds × 2 rangs | 05:12:43 | 28,32 % | 326,2 | 139,21 Gio | 48,66 MJ |
 
-Les deux exécutions ont passé le smoke check LoTSS ; seules les mesures validées sont
-publiées ici. Les résultats 12 nœuds seront ajoutés après validation.
+Les deux exécutions Adastra ont passé le smoke check LoTSS ; seules les mesures validées sont
+publiées ici.
+
+## Montée en charge Jean Zay (1 rang/nœud)
+
+![Temps, efficacité CPU, cœurs moyens et énergie pour les runs Jean Zay validés à 1 rang/nœud](/images/reports/lotss-jean-zay-scaling.svg)
+
+| Run | Temps écoulé | Efficacité CPU | Cœurs moyens | MaxRSS/rang | Énergie |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 6 nœuds × 1 rang | 14:43:24 | 53,31 % | 127,9 | 112,61 Gio | 70,60 MJ |
+| 12 nœuds × 1 rang | 08:59:17 | 43,38 % | 208,2 | 52,35 Gio | 79,68 MJ |
 
 *Version anglaise : [Run reports — LoTSS big](/reports/lotss-big).*

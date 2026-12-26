@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+<title id="title">LoTSS big: Adastra vs Jean Zay at 6 nodes and one MPI rank per node</title>
+<desc id="desc">L234026 24 MS, one rank per node: Adastra 7.64 h, 209.15 GiB per rank, 21.27 percent CPU efficiency, 66.90 MJ; Jean Zay 14.72 h, 112.61 GiB per rank, 53.31 percent CPU efficiency, 70.60 MJ.</desc>
+<rect width="960" height="520" rx="18" fill="#f7f9fa" stroke="#d8dee4"/>
+<text x="32" y="42" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1c1c1a">LoTSS L234026 — Adastra vs Jean Zay, 6 nodes × 1 rank</text>
+<text x="32" y="65" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#68675f">24 Measurement Sets, 121–166 MHz, fresh data copy; Adastra: 192 threads/rank; Jean Zay: 40 threads/rank</text>
+<g transform="translate(32,86)">
+<text x="0" y="18" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1a">Elapsed time</text>
+<text x="436" y="18" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">h</text>
+<text x="0" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">Adastra — 6×1</text>
+<rect x="132" y="33" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="33" width="127.8" height="16" rx="8" fill="#4e6fa3"/>
+<text x="267.8" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">7 h 38</text>
+<text x="0" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">Jean Zay — 6×1</text>
+<rect x="132" y="77" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="77" width="246.3" height="16" rx="8" fill="#7e5071"/>
+<text x="386.3" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">14 h 43</text>
+</g>
+<g transform="translate(492,86)">
+<text x="0" y="18" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1a">Peak memory / rank</text>
+<text x="436" y="18" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">GiB</text>
+<text x="0" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">Adastra — 6×1</text>
+<rect x="132" y="33" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="33" width="251.0" height="16" rx="8" fill="#4e6fa3"/>
+<text x="391.0" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">209.15</text>
+<text x="0" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">Jean Zay — 6×1</text>
+<rect x="132" y="77" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="77" width="135.1" height="16" rx="8" fill="#7e5071"/>
+<text x="275.1" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">112.61</text>
+</g>
+<g transform="translate(32,262)">
+<text x="0" y="18" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1a">CPU efficiency</text>
+<text x="436" y="18" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">%</text>
+<text x="0" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">Adastra — 6×1</text>
+<rect x="132" y="33" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="33" width="97.8" height="16" rx="8" fill="#4e6fa3"/>
+<text x="237.8" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">21.27 %</text>
+<text x="0" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">Jean Zay — 6×1</text>
+<rect x="132" y="77" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="77" width="245.2" height="16" rx="8" fill="#7e5071"/>
+<text x="385.2" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">53.31 %</text>
+</g>
+<g transform="translate(492,262)">
+<text x="0" y="18" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c1c1a">Energy</text>
+<text x="436" y="18" text-anchor="end" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">MJ</text>
+<text x="0" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">Adastra — 6×1</text>
+<rect x="132" y="33" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="33" width="230.8" height="16" rx="8" fill="#4e6fa3"/>
+<text x="370.8" y="46" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">66.90</text>
+<text x="0" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" fill="#5c5b56">Jean Zay — 6×1</text>
+<rect x="132" y="77" width="276" height="16" rx="8" fill="#e3e8ed"/>
+<rect x="132" y="77" width="243.6" height="16" rx="8" fill="#7e5071"/>
+<text x="383.6" y="90" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1c1c1a">70.60</text>
+</g>
+<text x="32" y="475" font-family="Outfit, Helvetica, Arial, sans-serif" font-size="11" fill="#68675f">Source: docs/runs.md; metrics from sacct and scripts/perf_report.py. Elapsed is job wall time; memory is peak RSS per MPI rank.</text>
+</svg>

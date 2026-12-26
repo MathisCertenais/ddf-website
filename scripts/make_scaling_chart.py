@@ -1,15 +1,36 @@
 #!/usr/bin/env python3
-"""Generate the Jean Zay scaling figure used in the LoTSS big report."""
+"""Generate the Jean Zay and Adastra scaling figures used in the LoTSS big report."""
 import pathlib
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / "images/reports/lotss-jean-zay-scaling.svg"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONT = "Outfit, Helvetica, Arial, sans-serif"
 
-# Validated Jean Zay LoTSS big runs, one MPI rank per node, 40 threads per rank.
-# Add the 3-node point here when job 350208 completes.
-RUNS = {
-    6: {"elapsed_h": 14.723333, "cpu_eff": 53.31, "avg_cores": 127.94, "energy_mj": 70.60},
-    12: {"elapsed_h": 8.988056, "cpu_eff": 43.38, "avg_cores": 208.24, "energy_mj": 79.68},
+# Validated LoTSS big runs, one MPI rank per node and 40/192 threads per rank.
+# Add the 3-node Jean Zay point here when job 350208 completes.
+SITES = {
+    "jean-zay": {
+        "out": ROOT / "images/reports/lotss-jean-zay-scaling.svg",
+        "title": "Jean Zay LoTSS big — scaling up with 1 rank per node",
+        "subtitle": "24 Measurement Sets, 121–166 MHz, 40 threads per rank; "
+                    "each point is a fresh validated run",
+        "desc": "LoTSS L234026, 24 MS, one MPI rank per node on Jean Zay: "
+                "validated runs at 6 and 12 nodes.",
+        "runs": {
+            6: {"elapsed_h": 14.723333, "cpu_eff": 53.31, "avg_cores": 127.94, "energy_mj": 70.60},
+            12: {"elapsed_h": 8.988056, "cpu_eff": 43.38, "avg_cores": 208.24, "energy_mj": 79.68},
+        },
+    },
+    "adastra": {
+        "out": ROOT / "images/reports/lotss-adastra-scaling.svg",
+        "title": "Adastra LoTSS big — scaling up with 1 rank per node",
+        "subtitle": "24 Measurement Sets, 121–166 MHz, 192 threads per rank; "
+                    "only validated LoTSS big measurements are shown",
+        "desc": "LoTSS L234026, 24 MS, one MPI rank per node on Adastra GENOA: "
+                "validated run at 6 nodes.",
+        "runs": {
+            6: {"elapsed_h": 7.643333, "cpu_eff": 21.27, "avg_cores": 245.1, "energy_mj": 66.90},
+        },
+    },
 }
 
 PANELS = [
@@ -27,9 +48,9 @@ TEXT = "#1c1c1a"
 MUTED = "#68675f"
 
 
-def line_panel(x, y, w, h, spec):
+def line_panel(x, y, w, h, spec, runs):
     title, unit, key, vmax, fmt = spec
-    nodes = sorted(RUNS)
+    nodes = sorted(runs)
     x_min, x_max = max(0, nodes[0] - 1), nodes[-1] + 1
     left, right, top, bottom = 54, w - 18, 30, h - 34
     plot_w, plot_h = right - left, bottom - top
@@ -56,10 +77,9 @@ def line_panel(x, y, w, h, spec):
             f'<line x1="{left}" y1="{yy:.1f}" x2="{right}" y2="{yy:.1f}" '
             f'stroke="{GRID}" stroke-width="1"/>'
         )
-        label = f"{value:g}"
         out.append(
             f'<text x="{left - 8}" y="{yy + 4:.1f}" text-anchor="end" '
-            f'font-family="{FONT}" font-size="10" fill="{MUTED}">{label}</text>'
+            f'font-family="{FONT}" font-size="10" fill="{MUTED}">{value:g}</text>'
         )
     out.append(
         f'<line x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}" '
@@ -71,14 +91,14 @@ def line_panel(x, y, w, h, spec):
             f'<text x="{xx:.1f}" y="{bottom + 18}" text-anchor="middle" '
             f'font-family="{FONT}" font-size="11" fill="{MUTED}">{node}</text>'
         )
-    points = " ".join(f"{px(n):.1f},{py(RUNS[n][key]):.1f}" for n in nodes)
+    points = " ".join(f"{px(n):.1f},{py(runs[n][key]):.1f}" for n in nodes)
     if len(nodes) > 1:
         out.append(
             f'<polyline points="{points}" fill="none" stroke="{COLOR}" '
             f'stroke-width="2.5" stroke-linejoin="round"/>'
         )
     for node in nodes:
-        value = RUNS[node][key]
+        value = runs[node][key]
         xx, yy = px(node), py(value)
         out.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="5" fill="{COLOR}"/>')
         out.append(
@@ -94,33 +114,35 @@ def line_panel(x, y, w, h, spec):
     return "\n".join(out)
 
 
-def main():
-    nodes = sorted(RUNS)
-    node_list = " and ".join(str(n) for n in nodes)
+def build(site):
+    runs = site["runs"]
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">',
-        '<title id="title">Jean Zay LoTSS big scaling up with one MPI rank per node</title>',
-        f'<desc id="desc">LoTSS L234026, 24 MS, one MPI rank per node on Jean Zay: '
-        f'validated runs at {node_list} nodes.</desc>',
+        '<title id="title">Scaling up with one MPI rank per node</title>',
+        f'<desc id="desc">{site["desc"]}</desc>',
         f'<rect width="{W}" height="{H}" rx="18" fill="#f7f9fa" stroke="#d8dee4"/>',
         f'<text x="32" y="42" font-family="{FONT}" font-size="19" font-weight="700" '
-        f'fill="{TEXT}">Jean Zay LoTSS big — scaling up with 1 rank per node</text>',
+        f'fill="{TEXT}">{site["title"]}</text>',
         f'<text x="32" y="65" font-family="{FONT}" font-size="12" fill="{MUTED}">'
-        f'24 Measurement Sets, 121–166 MHz, 40 threads per rank; '
-        f'each point is a fresh validated run</text>',
-        line_panel(32, 88, 436, 208, PANELS[0]),
-        line_panel(492, 88, 436, 208, PANELS[1]),
-        line_panel(32, 314, 436, 208, PANELS[2]),
-        line_panel(492, 314, 436, 208, PANELS[3]),
+        f'{site["subtitle"]}</text>',
+        line_panel(32, 88, 436, 208, PANELS[0], runs),
+        line_panel(492, 88, 436, 208, PANELS[1], runs),
+        line_panel(32, 314, 436, 208, PANELS[2], runs),
+        line_panel(492, 314, 436, 208, PANELS[3], runs),
         f'<text x="32" y="545" font-family="{FONT}" font-size="11" fill="{MUTED}">'
         f'Source: docs/runs.md; metrics from sacct and scripts/perf_report.py. '
         f'Elapsed is job wall time; MaxRSS is not shown.</text>',
         "</svg>",
     ]
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("\n".join(parts) + "\n")
-    print(OUT)
+    site["out"].parent.mkdir(parents=True, exist_ok=True)
+    site["out"].write_text("\n".join(parts) + "\n")
+    print(site["out"])
+
+
+def main():
+    for site in SITES.values():
+        build(site)
 
 
 if __name__ == "__main__":

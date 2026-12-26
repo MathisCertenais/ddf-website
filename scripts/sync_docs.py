@@ -293,14 +293,20 @@ def finalize_report(path: pathlib.Path):
     replacements = {
         "### Input — Données": "### Input — Dataset",
         "### Input — Configuration applicative": "### Input — Application configuration",
+        "#### Output — Taille du répertoire de données": "#### Output — Run-directory size",
+        "#### Output — Profil mémoire et I/O": "#### Output — Memory and I/O profile",
         "### Output — Taille du répertoire de données": "### Output — Run-directory size",
         "### Output — Profil mémoire et I/O": "### Output — Memory and I/O profile",
         "| Poste | Taille | Détail |": "| Item | Size | Detail |",
-        "## Comparaison 6×1 vs 6×2 (LoTSS big)": "## Comparison 6×1 vs 6×2 (LoTSS big)",
-        "## Montée en charge Jean Zay (1 rang/nœud)": "## Jean Zay scaling up (1 rank/node)",
+        "Comparaison inter-sites — ": "Cross-site comparison — ",
+        "Comparaison 6×1 vs 6×2 (LoTSS big)": "Comparison 6×1 vs 6×2 (LoTSS big)",
+        "Montée en charge Jean Zay (1 rang/nœud)": "Jean Zay scaling up (1 rank/node)",
+        "Montée en charge Adastra (1 rang/nœud)": "Adastra scaling up (1 rank/node)",
         "6 nœuds × 1 rang": "6 nodes × 1 rank",
         "6 nœuds × 2 rangs": "6 nodes × 2 ranks",
         "12 nœuds × 1 rang": "12 nodes × 1 rank",
+        "Deux rangs par nœud ne sont pas retenus sur Jean Zay : les deux rangs dépassent la capacité de mémoire partagée du nœud et DDFacet s'arrête sur `SIGBUS`.":
+            "Two ranks per node are not retained on Jean Zay: the two ranks exceed the node shared-memory capacity and DDFacet terminates with `SIGBUS`.",
         "MS après run": "MS after run",
         "Cache DDFacet": "DDFacet cache",
         "Images FITS intermédiaires": "Intermediate FITS images",
@@ -364,18 +370,35 @@ def finalize_report(path: pathlib.Path):
         "Generated with `MemMonitor.py --Mode PlotOnce:3` from an anonymised copy of the\n"
         "monitoring CSVs (hosts replaced by `node0`…`node5`)."
     )
-    marker = "## Comparison 6×1 vs 6×2 (LoTSS big)\n"
-    chart = ("\n![Elapsed time, peak memory per rank, CPU efficiency and energy for the "
-             "two validated 6-node runs](/images/reports/lotss-6nodes-comparison.svg)\n")
-    if marker in text and chart.strip() not in text:
-        text = text.replace(marker, marker + chart, 1)
-    scaling_marker = "## Jean Zay scaling up (1 rank/node)\n"
-    scaling_chart = ("\n![Elapsed time, CPU efficiency, average cores and energy for the "
-                     "validated Jean Zay one-rank-per-node runs]"
-                     "(/images/reports/lotss-jean-zay-scaling.svg)\n")
-    if scaling_marker in text and scaling_chart.strip() not in text:
-        text = text.replace(scaling_marker, scaling_marker + scaling_chart, 1)
-    note = "\n*French version: [LoTSS big run report](/fr/reports/lotss-big).*\n"
+    charts = [
+        (
+            "### Cross-site comparison — 6 nodes × 1 rank\n",
+            "\n![Elapsed time, peak memory per rank, CPU efficiency and energy for "
+            "Adastra and Jean Zay at 6 nodes × 1 rank]"
+            "(/images/reports/lotss-6nodes-sites-comparison.svg)\n",
+        ),
+        (
+            "### Comparison 6×1 vs 6×2 (LoTSS big)\n",
+            "\n![Elapsed time, peak memory per rank, CPU efficiency and energy for the "
+            "two validated 6-node runs](/images/reports/lotss-6nodes-comparison.svg)\n",
+        ),
+        (
+            "### Jean Zay scaling up (1 rank/node)\n",
+            "\n![Elapsed time, CPU efficiency, average cores and energy for the "
+            "validated Jean Zay one-rank-per-node runs]"
+            "(/images/reports/lotss-jean-zay-scaling.svg)\n",
+        ),
+        (
+            "### Adastra scaling up (1 rank/node)\n",
+            "\n![Elapsed time, CPU efficiency, average cores and energy for the "
+            "validated Adastra one-rank-per-node runs]"
+            "(/images/reports/lotss-adastra-scaling.svg)\n",
+        ),
+    ]
+    for marker, chart in charts:
+        if marker in text and chart.strip() not in text:
+            text = text.replace(marker, marker + chart, 1)
+    note = "\n\n*French version: [LoTSS big run report](/fr/reports/lotss-big).*\n"
     if "/fr/reports/lotss-big" not in text:
         text = text.rstrip() + note
     path.write_text(text)

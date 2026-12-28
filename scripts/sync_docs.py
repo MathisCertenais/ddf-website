@@ -302,9 +302,11 @@ def finalize_report(path: pathlib.Path):
         "Comparaison 6×1 vs 6×2 (LoTSS big)": "Comparison 6×1 vs 6×2 (LoTSS big)",
         "Montée en charge Jean Zay (1 rang/nœud)": "Jean Zay scaling up (1 rank/node)",
         "Montée en charge Adastra (1 rang/nœud)": "Adastra scaling up (1 rank/node)",
+        "3 nœuds × 1 rang": "3 nodes × 1 rank",
         "6 nœuds × 1 rang": "6 nodes × 1 rank",
         "6 nœuds × 2 rangs": "6 nodes × 2 ranks",
         "12 nœuds × 1 rang": "12 nodes × 1 rank",
+        "24 nœuds × 1 rang": "24 nodes × 1 rank",
         "Deux rangs par nœud ne sont pas retenus sur Jean Zay : les deux rangs dépassent la capacité de mémoire partagée du nœud et DDFacet s'arrête sur `SIGBUS`.":
             "Two ranks per node are not retained on Jean Zay: the two ranks exceed the node shared-memory capacity and DDFacet terminates with `SIGBUS`.",
         "MS après run": "MS after run",
@@ -319,8 +321,10 @@ def finalize_report(path: pathlib.Path):
         "24 répertoires `.ms`": "24 `.ms` directories",
         "6 répertoires `big-mslist.txt.rank_*.ddfcache`":
             "6 `big-mslist.txt.rank_*.ddfcache` directories",
+        "51 répertoires `*.ddfcache`": "51 `*.ddfcache` directories",
         "60 répertoires `*.ddfcache`": "60 `*.ddfcache` directories",
         "54 répertoires `*.ddfcache`": "54 `*.ddfcache` directories",
+        "72 répertoires `*.ddfcache`": "72 `*.ddfcache` directories",
         "solutions et produits de calibration": "solutions and calibration products",
         "339 fichiers `*.fits` hors images restaurées finales":
             "339 `*.fits` files other than the final restored images",
@@ -331,9 +335,17 @@ def finalize_report(path: pathlib.Path):
             "24 files: 6 `DDF_monitor`, 6 `DDF_io_monitor`, 12 `DDF_register`",
         "36 fichiers : 12 `DDF_monitor`, 12 `DDF_io_monitor`, 12 `DDF_register`":
             "36 files: 12 `DDF_monitor`, 12 `DDF_io_monitor`, 12 `DDF_register`",
+        "9 fichiers : 3 `DDF_monitor`, 3 `DDF_io_monitor`, 3 `DDF_register`":
+            "9 files: 3 `DDF_monitor`, 3 `DDF_io_monitor`, 3 `DDF_register`",
+        "72 fichiers : 24 `DDF_monitor`, 24 `DDF_io_monitor`, 24 `DDF_register`":
+            "72 files: 24 `DDF_monitor`, 24 `DDF_io_monitor`, 24 `DDF_register`",
         "DicoModel, parset, fichiers de contrôle": "DicoModel, parset, control files",
+        "Monitoring CPU, mémoire et I/O du run LoTSS 24 nœuds sur Jean Zay":
+            "CPU, memory and I/O monitoring of the LoTSS 24-node run on Jean Zay",
         "Monitoring CPU, mémoire et I/O du run LoTSS 12 nœuds sur Jean Zay":
             "CPU, memory and I/O monitoring of the LoTSS 12-node run on Jean Zay",
+        "Monitoring CPU, mémoire et I/O du run LoTSS 3 nœuds sur Jean Zay":
+            "CPU, memory and I/O monitoring of the LoTSS 3-node run on Jean Zay",
         "Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds sur Jean Zay":
             "CPU, memory and I/O monitoring of the LoTSS 6-node run on Jean Zay",
         "Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds":
@@ -344,6 +356,17 @@ def finalize_report(path: pathlib.Path):
     }
     for old, new in replacements.items():
         text = text.replace(old, new)
+    for nn in ("node2", "node23"):
+        text = text.replace(
+            "Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de\n"
+            f"monitoring (hôtes remplacés par `node0`…`{nn}` ; les CSV bruts restent dans le\n"
+            "répertoire de run). De haut en bas : CPU par nœud (rang 0, médiane et bande 10–90 %\n"
+            "des autres), mémoire par nœud et I/O agrégé.",
+            "Generated with `MemMonitor.py --Mode PlotOnce:3` from an anonymised copy of the\n"
+            f"monitoring CSVs (hosts replaced by `node0`…`{nn}`; raw CSVs stay in the run\n"
+            "directory). Top to bottom: CPU per node (rank 0, median and 10–90% band of the\n"
+            "others), memory per node and aggregate I/O."
+        )
     text = text.replace(
         "Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de\n"
         "monitoring (hôtes remplacés par `node0`…`node11` ; les CSV bruts restent dans le\n"

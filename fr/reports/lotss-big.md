@@ -41,7 +41,7 @@ Configuration `examples/lotss_mpi-no_low.cfg` ; paramètres clés :
 | `masking` | `tgss = $$/TGSSADR1_7sigma_catalog.fits`, `extended_size = 2000`, `thresholds = [15, 5, 5, 5]`, `rmsfacet = True`, `force_disable_extmask = True` |
 | `control` | `restart = True`, `bootstrap = False`, `polcubes = False`, `spectral_restored = False`, `clearcache = False`, `monitor_dir = .` |
 | `machine` | le cfg fixe `NCPU_DDF = NCPU_killms = 40` ; surchargé par exécution ci-dessous |
-| versions du code | ddf-pipeline `e2c37cc` (run 1) / `468df91` (run 2, même code pipeline) / `5ad6460` (runs 3–4) ; DDFacet `9342496d` (`58543529` commit CI docs-seulement aux runs 3–4), killMS `eb27de4` (runs 1–2) / `58fa22b` (runs 3–4) |
+| versions du code | ddf-pipeline `e2c37cc` (run 1) / `468df91` (run 2, même code pipeline) / `5ad6460` (runs 3–6) ; DDFacet `9342496d` (`58543529` commit CI docs-seulement aux runs 3–6), killMS `eb27de4` (runs 1–2) / `58fa22b` (runs 3–6) |
 
 ## Jean Zay
 
@@ -62,8 +62,10 @@ Deux rangs par nœud ne sont pas retenus sur Jean Zay : les deux rangs dépassen
 
 | Run | Temps écoulé | Efficacité CPU | Cœurs moyens | MaxRSS/rang | Énergie |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| 3 nœuds × 1 rang | 1-01:58:25 | 59,92 % | 71,9 | 227,31 Gio | 63,09 MJ |
 | 6 nœuds × 1 rang | 14:43:24 | 53,31 % | 127,9 | 112,61 Gio | 70,60 MJ |
 | 12 nœuds × 1 rang | 08:59:17 | 43,38 % | 208,2 | 52,35 Gio | 79,68 MJ |
+| 24 nœuds × 1 rang | 06:05:40 | 31,64 % | 303,7 | 27,68 Gio | 95,60 MJ |
 
 ### Run 3 — Jean Zay, 6 nœuds, 1 rang MPI/nœud
 
@@ -196,6 +198,138 @@ Total `du -sb` : **1 315,81 Gio** (`1 412 838 926 807` octets ; `du -sh` arrondi
 
 Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
 monitoring (hôtes remplacés par `node0`…`node11` ; les CSV bruts restent dans le répertoire
+de run). De haut en bas : CPU par nœud (rang 0, médiane et bande 10–90 % des autres),
+mémoire par nœud et I/O agrégé.
+
+### Run 5 — Jean Zay, 3 nœuds, 1 rang MPI/nœud
+
+#### Entrée — Configuration SLURM
+
+| Champ | Valeur |
+| --- | --- |
+| machine | Jean Zay (cpu_p1) |
+| partition | cpu_p1 |
+| date | 2026-12-26 |
+| jobid | 350208 |
+| lanceur | `slurm/jean-zay-big.slurm` |
+| nœuds | 3 |
+| ntasks_per_node | 1 |
+| cpus_per_task | 40 |
+| threads_per_core | 1 |
+| exclusive | true |
+| time_limit | 1-16:00:00 |
+| CPU par nœud | 40 physiques (`NCPU_DDF = NCPU_killms = 40` dans le cfg) |
+
+#### Sortie — sacct
+
+| Champ | Valeur |
+| --- | --- |
+| state | `COMPLETED` |
+| exit_code | `0:0` |
+| elapsed | `1-01:58:25` |
+| elapsed_s | 93 505 |
+| maxrss_gib | 681,94 Gio (valeur `sacct` du step sur 3 rangs ; ~227,3 Gio par rang/nœud) |
+| averss_gib | 666,52 Gio (~222,2 Gio par rang/nœud) |
+| total_cpu_s | 6 723 544 s |
+| cpu_capacity_threads | 120 (3 × 1 × 40) |
+| cpu_cores_avg | 71,91 (23,97 par nœud) |
+| cpu_efficiency_pct | 59,92 % |
+| energy_j | 63 085 447 J (63,09 MJ, 17,52 kWh ; 0,67 kW en moyenne sur 93 505 s) |
+
+Les deux images restaurées finales sont `image_full_ampphase_di_m.NS.app.restored.fits` et
+`image_full_ampphase_di_m.NS.int.restored.fits` (392 Mio chacune) ; aucun `Traceback`
+n'apparaît dans `logs/`, et le smoke check contre `tests/data/smoke_reference_lotss.json`
+est `PASS` (mean 6,3565e-06 vs 6,2951e-06 ; std rel 2,86 % ; p1/p99 abs
+4,6e-07/4,71e-07 ; max rel 3,50 %).
+
+#### Sortie — Taille du répertoire de données
+
+Total `du -sb` : **1 055,43 Gio** (`1 133 256 260 000` octets ; `du -sh` arrondit à 1,1 To).
+
+| Poste | Taille | Détail |
+| --- | ---: | --- |
+| MS après exécution | 472,13 Gio | 24 répertoires `.ms` (133 Gio à l'extraction ; colonnes/solutions ajoutées par le pipeline) |
+| Cache DDFacet | 261,15 Gio | 51 répertoires `*.ddfcache` |
+| `SOLSDIR` | 173,13 Gio | solutions et produits d'étalonnage |
+| Images FITS intermédiaires | 133,68 Gio | 339 fichiers `*.fits` hors images restaurées finales |
+| Images restaurées finales | 0,76 Gio | 2 fichiers (392 Mio chacune) |
+| Solutions `.npz` | 13,98 Gio | `DDS*_merged.npz` / `*_smoothed.npz` |
+| CSV de monitoring | 0,14 Gio | 9 fichiers : 3 `DDF_monitor`, 3 `DDF_io_monitor`, 3 `DDF_register` |
+| Logs | 0,12 Gio | `logs/` |
+| Autres | 0,34 Gio | DicoModel, parset, fichiers de contrôle |
+
+#### Sortie — Profil mémoire et I/O
+
+![Monitoring CPU, mémoire et I/O du run LoTSS 3 nœuds sur Jean Zay](/images/ddf-pipeline/figures/lotss-big-jean-zay-3nodes.png)
+
+Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
+monitoring (hôtes remplacés par `node0`…`node2` ; les CSV bruts restent dans le répertoire
+de run). De haut en bas : CPU par nœud (rang 0, médiane et bande 10–90 % des autres),
+mémoire par nœud et I/O agrégé.
+
+### Run 6 — Jean Zay, 24 nœuds, 1 rang MPI/nœud
+
+#### Entrée — Configuration SLURM
+
+| Champ | Valeur |
+| --- | --- |
+| machine | Jean Zay (cpu_p1) |
+| partition | cpu_p1 |
+| date | 2026-12-27 |
+| jobid | 492069 |
+| lanceur | `slurm/jean-zay-big.slurm` |
+| nœuds | 24 |
+| ntasks_per_node | 1 |
+| cpus_per_task | 40 |
+| threads_per_core | 1 |
+| exclusive | true |
+| time_limit | 09:00:00 |
+| CPU par nœud | 40 physiques (`NCPU_DDF = NCPU_killms = 40` dans le cfg) |
+
+#### Sortie — sacct
+
+| Champ | Valeur |
+| --- | --- |
+| state | `COMPLETED` |
+| exit_code | `0:0` |
+| elapsed | `06:05:40` |
+| elapsed_s | 21 940 |
+| maxrss_gib | 664,20 Gio (valeur `sacct` du step sur 24 rangs ; ~27,68 Gio par rang/nœud) |
+| averss_gib | 648,57 Gio (~27,02 Gio par rang/nœud) |
+| total_cpu_s | 6 664 149 s |
+| cpu_capacity_threads | 960 (24 × 1 × 40) |
+| cpu_cores_avg | 303,74 (12,66 par nœud) |
+| cpu_efficiency_pct | 31,64 % |
+| energy_j | 95 600 313 J (95,60 MJ, 26,56 kWh ; 4,36 kW en moyenne sur 21 940 s) |
+
+Les deux images restaurées finales sont `image_full_ampphase_di_m.NS.app.restored.fits` et
+`image_full_ampphase_di_m.NS.int.restored.fits` (392 Mio chacune) ; aucun `Traceback`
+n'apparaît dans `logs/`, et le smoke check contre `tests/data/smoke_reference_lotss.json`
+est `PASS` (mean 6,3379e-06 vs 6,2951e-06 ; std rel 1,23 % ; p1/p99 abs
+8,47e-07/1,02e-06 ; max rel 1,11 %).
+
+#### Sortie — Taille du répertoire de données
+
+Total `du -sb` : **1 637,15 Gio** (`1 757 878 030 686` octets ; `du -sh` arrondit à 1,6 To).
+
+| Poste | Taille | Détail |
+| --- | ---: | --- |
+| MS après exécution | 472,13 Gio | 24 répertoires `.ms` (133 Gio à l'extraction ; colonnes/solutions ajoutées par le pipeline) |
+| Cache DDFacet | 844,20 Gio | 72 répertoires `*.ddfcache` |
+| `SOLSDIR` | 171,67 Gio | solutions et produits d'étalonnage |
+| Images FITS intermédiaires | 133,68 Gio | 339 fichiers `*.fits` hors images restaurées finales |
+| Images restaurées finales | 0,76 Gio | 2 fichiers (392 Mio chacune) |
+| Solutions `.npz` | 13,98 Gio | `DDS*_merged.npz` / `*_smoothed.npz` |
+| CSV de monitoring | 0,26 Gio | 72 fichiers : 24 `DDF_monitor`, 24 `DDF_io_monitor`, 24 `DDF_register` |
+| Logs | 0,12 Gio | `logs/` |
+| Autres | 0,35 Gio | DicoModel, parset, fichiers de contrôle |
+
+#### Sortie — Profil mémoire et I/O
+
+![Monitoring CPU, mémoire et I/O du run LoTSS 24 nœuds sur Jean Zay](/images/ddf-pipeline/figures/lotss-big-jean-zay-24nodes.png)
+
+Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
+monitoring (hôtes remplacés par `node0`…`node23` ; les CSV bruts restent dans le répertoire
 de run). De haut en bas : CPU par nœud (rang 0, médiane et bande 10–90 % des autres),
 mémoire par nœud et I/O agrégé.
 

@@ -14,10 +14,12 @@ SITES = {
         "subtitle": "24 Measurement Sets, 121–166 MHz, 40 threads per rank; "
                     "each point is a fresh validated run",
         "desc": "LoTSS L234026, 24 MS, one MPI rank per node on Jean Zay: "
-                "validated runs at 6 and 12 nodes.",
+                "validated runs at 3, 6, 12 and 24 nodes.",
         "runs": {
+            3: {"elapsed_h": 25.973611, "cpu_eff": 59.92, "avg_cores": 71.91, "energy_mj": 63.09},
             6: {"elapsed_h": 14.723333, "cpu_eff": 53.31, "avg_cores": 127.94, "energy_mj": 70.60},
             12: {"elapsed_h": 8.988056, "cpu_eff": 43.38, "avg_cores": 208.24, "energy_mj": 79.68},
+            24: {"elapsed_h": 6.094444, "cpu_eff": 31.64, "avg_cores": 303.74, "energy_mj": 95.60},
         },
     },
     "adastra": {
@@ -34,10 +36,10 @@ SITES = {
 }
 
 PANELS = [
-    ("Elapsed time", "h", "elapsed_h", 16.0, lambda v: f"{v:.2f} h"),
-    ("CPU efficiency", "%", "cpu_eff", 60.0, lambda v: f"{v:.2f} %"),
-    ("Average cores used", "cores", "avg_cores", 240.0, lambda v: f"{v:.1f}"),
-    ("Energy", "MJ", "energy_mj", 85.0, lambda v: f"{v:.2f} MJ"),
+    ("Elapsed time", "h", "elapsed_h", 30.0, lambda v: f"{v:.2f} h"),
+    ("CPU efficiency", "%", "cpu_eff", 65.0, lambda v: f"{v:.2f} %"),
+    ("Average cores used", "cores", "avg_cores", 320.0, lambda v: f"{v:.1f}"),
+    ("Energy", "MJ", "energy_mj", 100.0, lambda v: f"{v:.2f} MJ"),
 ]
 
 W, H = 960, 560

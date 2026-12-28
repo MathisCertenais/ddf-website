@@ -138,6 +138,11 @@ A second run with the same code and configuration on 12 nodes × 1 rank × 40 th
 images present and smoke `PASS` against `tests/data/smoke_reference_lotss.json`; see
 [Run reports — LoTSS big](/reports/lotss-big).
 
+The scaling set is completed by 3 nodes × 1 rank (job `350208`, `1-01:58:25`, smoke
+`PASS`) and 24 nodes × 1 rank (job `492069`, `06:05:40`, smoke `PASS`), both
+`COMPLETED 0:0` with the same code and configuration; see
+[Run reports — LoTSS big](/reports/lotss-big).
+
 ## Tests
 
 ```bash

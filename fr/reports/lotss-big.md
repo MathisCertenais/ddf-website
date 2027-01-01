@@ -354,6 +354,7 @@ publiées ici.
 | Run | Temps écoulé | Efficacité CPU | Cœurs moyens | MaxRSS/rang | Énergie |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 6 nœuds × 1 rang | 07:38:36 | 21,27 % | 245,1 | 209,15 Gio | 66,90 MJ |
+| 12 nœuds × 1 rang | 05:00:49 | 16,25 % | 374,3 | 201,56 Gio | 82,12 MJ |
 
 ### Run 1 — Adastra, 6 nœuds, 1 rang MPI/nœud
 
@@ -483,5 +484,67 @@ Total `du -sb` : **1 310,31 Gio** (`1 406 930 020 794` octets ; `du -sh` arrondi
 
 Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
 monitoring (hôtes remplacés par `node0`…`node5`).
+
+### Run 7 — Adastra, 12 nœuds, 1 rang MPI/nœud
+
+#### Entrée — Configuration SLURM
+
+| Champ | Valeur |
+| --- | --- |
+| machine | Adastra (GENOA) |
+| partition | genoa |
+| date | 2026-12-31 |
+| jobid | 6334097 |
+| lanceur | `slurm/adastra.slurm` |
+| nœuds | 12 |
+| ntasks_per_node | 1 |
+| cpus_per_task | 192 |
+| threads_per_core | 1 |
+| exclusive | true |
+| time_limit | 13:00:00 |
+| CPU par nœud | 192 physiques (`NCPU_DDF = NCPU_killms = 192` dans le cfg) |
+
+#### Sortie — sacct
+
+| Champ | Valeur |
+| --- | --- |
+| state | `COMPLETED` |
+| exit_code | `0:0` |
+| elapsed | `05:00:49` |
+| elapsed_s | 18 049 |
+| maxrss_gib | 201,56 Gio |
+| averss_gib | 184,94 Gio |
+| total_cpu_s | 6 755 958 s |
+| cpu_capacity_threads | 2 304 (12 × 1 × 192) |
+| cpu_cores_avg | 374,3 (31,19 par nœud) |
+| cpu_efficiency_pct | 16,25 % |
+| energy_j | 82 117 807 J (82,12 MJ, 22,81 kWh ; 4,55 kW en moyenne sur 18 049 s) |
+
+Les deux images restaurées finales sont `image_full_ampphase_di_m.NS.app.restored.fits`
+et `image_full_ampphase_di_m.NS.int.restored.fits` (392 Mio chacune) ; aucun `Traceback`
+n'apparaît dans `logs/`, et le smoke check contre `tests/data/smoke_reference_lotss.json`
+est `PASS` (mean 6.3188e-06 vs 6.2951e-06, abs 2.37e-08 ; std 0.0013145 vs 0.0013136,
+rel 0,06 % ; p1/p99 abs 2.65e-06/2.73e-06 ; max rel 2,43 %).
+
+#### Sortie — Taille du répertoire de données
+
+Total `du -sb` : **1 305,81 Gio** (`1 402 104 287 875` octets ; `du -sh` arrondit à 1,3 To).
+
+| Poste | Taille | Détail |
+| --- | ---: | --- |
+| MS après exécution | 472,13 Gio | 24 répertoires `.ms` (133 Gio à l'extraction ; colonnes/solutions ajoutées par le pipeline) |
+| Cache DDFacet | 511,91 Gio | 60 répertoires `*.ddfcache` |
+| `SOLSDIR` | 172,76 Gio | solutions et produits d'étalonnage |
+| Images FITS intermédiaires | 133,68 Gio | 339 fichiers `*.fits` hors images restaurées finales |
+| Images restaurées finales | 0,76 Gio | 2 fichiers (392 Mio chacun) |
+| Solutions `.npz` | 13,98 Gio | `DDS*_merged.npz` / `*_smoothed.npz` |
+| CSV de monitoring | 0,11 Gio | 36 fichiers : 12 `DDF_monitor`, 12 `DDF_io_monitor`, 12 `DDF_register` |
+| Logs | 0,13 Gio | `logs/` |
+| Autres | 0,35 Gio | DicoModel, parset, fichiers de contrôle |
+
+#### Sortie — Profil mémoire et I/O
+
+Pic mémoire surveillé par nœud : **169,4–189,9 Gio** (moyenne 180,4 Gio), sur
+`DDF_monitor` ; les CSV bruts restent dans le répertoire de run.
 
 *Version anglaise : [Run reports — LoTSS big](/reports/lotss-big).*

@@ -340,6 +340,10 @@ def finalize_report(path: pathlib.Path):
         "72 fichiers : 24 `DDF_monitor`, 24 `DDF_io_monitor`, 24 `DDF_register`":
             "72 files: 24 `DDF_monitor`, 24 `DDF_io_monitor`, 24 `DDF_register`",
         "DicoModel, parset, fichiers de contrôle": "DicoModel, parset, control files",
+        "Pic mémoire surveillé par nœud : **169,4–189,9 GiB** (moyenne 180,4 GiB), sur\n"
+        "`DDF_monitor` ; les CSV bruts restent dans le répertoire de run.":
+            "Monitored memory peak per node: **169.4–189.9 GiB** (mean 180.4 GiB), "
+            "from `DDF_monitor`; the raw CSVs stay in the run directory.",
         "Monitoring CPU, mémoire et I/O du run LoTSS 24 nœuds sur Jean Zay":
             "CPU, memory and I/O monitoring of the LoTSS 24-node run on Jean Zay",
         "Monitoring CPU, mémoire et I/O du run LoTSS 12 nœuds sur Jean Zay":

@@ -28,9 +28,10 @@ SITES = {
         "subtitle": "24 Measurement Sets, 121–166 MHz, 192 threads per rank; "
                     "only validated LoTSS big measurements are shown",
         "desc": "LoTSS L234026, 24 MS, one MPI rank per node on Adastra GENOA: "
-                "validated run at 6 nodes.",
+                "validated runs at 6 and 12 nodes.",
         "runs": {
             6: {"elapsed_h": 7.643333, "cpu_eff": 21.27, "avg_cores": 245.1, "energy_mj": 66.90},
+            12: {"elapsed_h": 5.013611, "cpu_eff": 16.25, "avg_cores": 374.31, "energy_mj": 82.12},
         },
     },
 }

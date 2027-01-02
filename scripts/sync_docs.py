@@ -302,6 +302,7 @@ def finalize_report(path: pathlib.Path):
         "Comparaison 6×1 vs 6×2 (LoTSS big)": "Comparison 6×1 vs 6×2 (LoTSS big)",
         "Montée en charge Jean Zay (1 rang/nœud)": "Jean Zay scaling up (1 rank/node)",
         "Montée en charge Adastra (1 rang/nœud)": "Adastra scaling up (1 rank/node)",
+        "1 nœud × 1 rang": "1 node × 1 rank",
         "3 nœuds × 1 rang": "3 nodes × 1 rank",
         "6 nœuds × 1 rang": "6 nodes × 1 rank",
         "6 nœuds × 2 rangs": "6 nodes × 2 ranks",
@@ -321,6 +322,7 @@ def finalize_report(path: pathlib.Path):
         "24 répertoires `.ms`": "24 `.ms` directories",
         "6 répertoires `big-mslist.txt.rank_*.ddfcache`":
             "6 `big-mslist.txt.rank_*.ddfcache` directories",
+        "26 répertoires `*.ddfcache`": "26 `*.ddfcache` directories",
         "51 répertoires `*.ddfcache`": "51 `*.ddfcache` directories",
         "60 répertoires `*.ddfcache`": "60 `*.ddfcache` directories",
         "54 répertoires `*.ddfcache`": "54 `*.ddfcache` directories",
@@ -339,6 +341,8 @@ def finalize_report(path: pathlib.Path):
             "9 files: 3 `DDF_monitor`, 3 `DDF_io_monitor`, 3 `DDF_register`",
         "72 fichiers : 24 `DDF_monitor`, 24 `DDF_io_monitor`, 24 `DDF_register`":
             "72 files: 24 `DDF_monitor`, 24 `DDF_io_monitor`, 24 `DDF_register`",
+        "6 fichiers : 2 `DDF_monitor`, 2 `DDF_io_monitor`, 2 `DDF_register`":
+            "6 files: 2 `DDF_monitor`, 2 `DDF_io_monitor`, 2 `DDF_register`",
         "DicoModel, parset, fichiers de contrôle": "DicoModel, parset, control files",
         "Pic mémoire surveillé par nœud : **169,4–189,9 GiB** (moyenne 180,4 GiB), sur\n"
         "`DDF_monitor` ; les CSV bruts restent dans le répertoire de run.":

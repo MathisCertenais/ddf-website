@@ -62,10 +62,17 @@ Deux rangs par nœud ne sont pas retenus sur Jean Zay : les deux rangs dépassen
 
 | Run | Temps écoulé | Efficacité CPU | Cœurs moyens | MaxRSS/rang | Énergie |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 nœud × 1 rang (2 jobs) | 71:00:00 + 03:37:15 = 74:37:15 | 63,31 % | 25,3 | 62,7 Gio | 62,66 MJ |
 | 3 nœuds × 1 rang | 1-01:58:25 | 59,92 % | 71,9 | 227,31 Gio | 63,09 MJ |
 | 6 nœuds × 1 rang | 14:43:24 | 53,31 % | 127,9 | 112,61 Gio | 70,60 MJ |
 | 12 nœuds × 1 rang | 08:59:17 | 43,38 % | 208,2 | 52,35 Gio | 79,68 MJ |
 | 24 nœuds × 1 rang | 06:05:40 | 31,64 % | 303,7 | 27,68 Gio | 95,60 MJ |
+
+Le run 1 nœud Jean Zay a été exécuté en **deux jobs**, pas en une seule exécution :
+le job `533885` a atteint la limite de 71 h (`TIMEOUT`, 255 600 s), puis le job
+`774434` a repris le répertoire existant et terminé en `03:37:15` (13 035 s). Son
+temps écoulé, son efficacité CPU, son énergie et son répertoire agrègent les deux
+jobs ; le pic mémoire retenu est le maximum des deux tentatives.
 
 ### Run 3 — Jean Zay, 6 nœuds, 1 rang MPI/nœud
 
@@ -546,5 +553,75 @@ Total `du -sb` : **1 305,81 Gio** (`1 402 104 287 875` octets ; `du -sh` arrondi
 
 Pic mémoire surveillé par nœud : **169,4–189,9 Gio** (moyenne 180,4 Gio), sur
 `DDF_monitor` ; les CSV bruts restent dans le répertoire de run.
+
+### Run 8 — Jean Zay, 1 nœud, 1 rang MPI/nœud (deux jobs)
+
+#### Entrée — Configuration SLURM
+
+| Champ | Valeur |
+| --- | --- |
+| machine | Jean Zay (cpu_p1) |
+| partition | cpu_p1 |
+| date | 2026-12-29 (job 1), 2027-01-01 (job 2) |
+| jobid | 533885 (job 1, TIMEOUT) + 774434 (job 2, reprise) |
+| lanceur | `slurm/jean-zay-big.slurm` |
+| nœuds | 1 |
+| ntasks_per_node | 1 |
+| cpus_per_task | 40 |
+| threads_per_core | 1 |
+| exclusive | true |
+| time_limit | 71:00:00 (job 1), 100:00:00 (job 2) |
+| CPU par nœud | 40 physiques (`NCPU_DDF = NCPU_killms = 40` dans le cfg) |
+
+#### Sortie — sacct
+
+| Champ | Valeur |
+| --- | --- |
+| state | job 1 `TIMEOUT` ; job 2 `COMPLETED` |
+| exit_code | job 1 `0:0` (TIMEOUT) ; job 2 `0:0` |
+| elapsed | `71:00:00 + 03:37:15 = 74:37:15` |
+| elapsed_s | 255 600 + 13 035 = 268 635 |
+| maxrss_gib | 692,80 Gio (job 1) / 328,81 Gio (job 2) — anomalie d'agrégat `sacct`, pas physique |
+| averss_gib | 692,80 Gio (job 1) / 328,81 Gio (job 2) |
+| total_cpu_s | 6 803 139 s (steps `.0` : 6 418 689 + 384 450 s) |
+| cpu_capacity_threads | 40 (1 × 1 × 40) |
+| cpu_cores_avg | 25,3 |
+| cpu_efficiency_pct | 63,31 % |
+| energy_j | 62 660 509 J (62,66 MJ, 17,41 kWh ; 0,233 kW en moyenne sur 268 635 s) |
+
+Le run 1 nœud a été exécuté en deux jobs : le premier (`533885`) a atteint la limite
+de 71 h et a été annulé ; le second (`774434`) a repris le répertoire existant et
+terminé en `03:37:15`. Le temps écoulé, l'efficacité CPU et l'énergie agrègent les
+deux jobs ; le pic mémoire est le maximum des deux tentatives. Les deux images
+restaurées finales sont `image_full_ampphase_di_m.NS.app.restored.fits` et
+`image_full_ampphase_di_m.NS.int.restored.fits` (392 Mio chacune) ; aucun `Traceback`
+n'apparaît dans `logs/`, et le smoke check contre `tests/data/smoke_reference_lotss.json`
+est `PASS` (mean 6.3711e-06 vs 6.2951e-06, abs 7.6e-08 ; std rel 3,11 % ; p1/p99 abs
+1.73e-06/2.27e-06 ; max rel 2,94 %).
+
+#### Sortie — Taille du répertoire de données
+
+Total `du -sb` : **1 002,72 Gio** (`1 076 665 846 876` octets ; `du -sh` arrondit à 1,0 To).
+
+| Poste | Taille | Détail |
+| --- | ---: | --- |
+| MS après exécution | 472,13 Gio | 24 répertoires `.ms` (133 Gio à l'extraction ; colonnes/solutions ajoutées par le pipeline) |
+| Cache DDFacet | 208,41 Gio | 26 répertoires `*.ddfcache` |
+| `SOLSDIR` | 173,13 Gio | solutions et produits d'étalonnage |
+| Images FITS intermédiaires | 133,68 Gio | 339 fichiers `*.fits` hors images restaurées finales |
+| Images restaurées finales | 0,76 Gio | 2 fichiers (392 Mio chacun) |
+| Solutions `.npz` | 13,98 Gio | `DDS*_merged.npz` / `*_smoothed.npz` |
+| CSV de monitoring | 0,13 Gio | 6 fichiers : 2 `DDF_monitor`, 2 `DDF_io_monitor`, 2 `DDF_register` |
+| Logs | 0,16 Gio | `logs/` |
+| Autres | 0,34 Gio | DicoModel, parset, fichiers de contrôle |
+
+Inodes : `find | wc -l` = `du --inodes -s` = **6 163** entrées
+(5 386 fichiers, 561 répertoires, 216 liens symboliques).
+
+#### Sortie — Profil mémoire et I/O
+
+Pic `DDF_monitor` par nœud : **62,69 Gio** (job `533885`, `r2i7n29`) et **57,16 Gio**
+(job `774434`, `r1i6n7`) ; maximum sur les deux jobs **62,7 Gio/nœud**. `memTotal`
+vaut 186,78 Gio ; le swap reste à 0. Les CSV bruts restent dans le répertoire de run.
 
 *Version anglaise : [Run reports — LoTSS big](/reports/lotss-big).*
